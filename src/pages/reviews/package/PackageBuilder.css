@@ -1,0 +1,230 @@
+.drp {
+  display: grid;
+  padding: var(--space-xl);
+  background: var(--surface-variant);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
+.drp__list {
+  display: grid;
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drp__card {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+}
+
+.drp__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.drp__icon {
+  flex: none;
+  color: var(--on-surface-variant);
+}
+
+.drp__text {
+  display: grid;
+  flex: 1 1 240px;
+  gap: var(--space-xxxxs);
+  min-width: 0;
+}
+
+.drp__name {
+  margin: 0;
+  font-size: var(--text-body-lg);
+  font-weight: 500;
+  line-height: var(--leading-body);
+}
+
+.drp__meta {
+  margin: 0;
+  font-size: var(--text-body-md);
+  color: var(--on-surface-variant);
+}
+
+.drp__meta--error {
+  color: var(--red-120);
+}
+
+.drp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.drp__loading {
+  padding-left: var(--space-xxxl);
+}
+
+.drp__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drp__chip {
+  display: inline-flex;
+  gap: var(--space-xxs);
+  align-items: center;
+  padding: var(--space-xxxxs) var(--space-xxs);
+  font-size: var(--text-body-md);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+}
+
+.drp__chip-remove {
+  display: inline-flex;
+  padding: var(--space-xxxxs);
+  color: var(--on-surface-variant);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.drp__chip-remove:hover {
+  color: var(--on-surface);
+  background: var(--surface-variant);
+}
+
+/* dialogs */
+.drp-dialog .dialog__body {
+  color: var(--on-surface);
+}
+
+.drp-dialog__footer {
+  display: flex;
+  gap: var(--space-xs);
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--outline);
+}
+
+.drp-dialog__count {
+  margin-right: auto;
+  font-size: var(--text-body-md);
+  color: var(--on-surface-variant);
+}
+
+.drp-explorer {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.drp-explorer__tree {
+  height: min(440px, 50vh);
+  overflow: auto;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+}
+
+.drp-select {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.drp-select__side {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.drp-select__title {
+  margin: 0;
+  font-size: var(--text-body-lg);
+  font-weight: 500;
+}
+
+.drp-select__box {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 210px;
+  overflow: hidden;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+}
+
+.drp-select__box > .slist {
+  grid-row: 1 / -1;
+}
+
+.drp-select__box-title {
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-body-lg);
+  font-weight: 500;
+  border-bottom: 1px solid var(--outline);
+}
+
+.drp-select__tree {
+  overflow: auto;
+}
+
+.drp-select__end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.drp-select__soon {
+  padding: var(--space-xl) 0;
+  font-size: var(--text-body-lg);
+  color: var(--on-surface-variant);
+}
+
+.drp-preview__lead {
+  margin-bottom: var(--space-sm);
+  color: var(--on-surface-variant);
+}
+
+.drp-preview__group + .drp-preview__group {
+  margin-top: var(--space-sm);
+}
+
+.drp-preview__title {
+  margin: 0 0 var(--space-xxxs);
+  font-size: var(--text-body-lg);
+  font-weight: 500;
+}
+
+.drp-preview__title span {
+  font-weight: 400;
+  color: var(--on-surface-variant);
+}
+
+.drp-preview__list {
+  margin: 0;
+  padding-left: var(--space-lg);
+  max-height: 200px;
+  overflow: auto;
+}
+
+@media (width <= 720px) {
+  .drp {
+    padding: var(--space-sm);
+  }
+
+  .drp-select {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

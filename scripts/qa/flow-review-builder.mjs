@@ -119,12 +119,10 @@ assert(
   'leads not saved',
 );
 await page.getByLabel('Guidance').fill('One comment per issue.');
-await page.getByRole('link', { name: /Digital Review Package/ }).click();
-await page.getByRole('heading', { name: 'Digital Review Package builder' }).waitFor();
+await page.getByRole('link', { name: /^Lens/ }).click();
+await page.getByRole('heading', { name: 'Lens builder' }).waitFor();
 assert(
-  (await page
-    .getByRole('link', { name: /Digital Review Package/ })
-    .getAttribute('aria-current')) === 'step',
+  (await page.getByRole('link', { name: /^Lens/ }).getAttribute('aria-current')) === 'step',
   'step not current',
 );
 await page.getByRole('link', { name: 'Back to Review Details' }).click();

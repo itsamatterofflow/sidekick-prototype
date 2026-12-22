@@ -17,6 +17,7 @@
 }
 
 .dialog__content {
+  position: relative;
   display: grid;
   gap: var(--space-xxs);
   padding: var(--space-xl);
@@ -39,4 +40,26 @@
   gap: var(--space-xxs);
   justify-content: flex-start;
   margin-top: var(--space-md);
+}
+
+.dialog--lg {
+  width: min(800px, calc(100vw - var(--space-xxxl)));
+}
+
+.dialog__close {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  display: inline-flex;
+  padding: var(--space-xxxs);
+  color: var(--on-surface-variant);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.dialog__close:hover {
+  color: var(--on-surface);
+  background: var(--surface-variant);
 }

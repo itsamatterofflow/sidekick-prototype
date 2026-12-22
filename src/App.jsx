@@ -11,6 +11,7 @@ const SignIn = lazy(() => import('./pages/auth/SignIn.jsx'));
 const AllReviews = lazy(() => import('./pages/reviews/AllReviews.jsx'));
 const NewReview = lazy(() => import('./pages/reviews/NewReview.jsx'));
 const ReviewBuilder = lazy(() => import('./pages/reviews/ReviewBuilder.jsx'));
+const PackageBuilder = lazy(() => import('./pages/reviews/package/PackageBuilder.jsx'));
 const BuilderPlaceholder = lazy(() => import('./pages/reviews/BuilderPlaceholder.jsx'));
 const ReviewDetails = lazy(() => import('./pages/reviews/ReviewDetails.jsx'));
 const ReviewSectionPlaceholder = lazy(() => import('./pages/reviews/ReviewSectionPlaceholder.jsx'));
@@ -34,6 +35,7 @@ export default function App() {
                 <Route path="/reviews" element={<AllReviews />} />
                 <Route path="/reviews/new" element={<NewReview />} />
                 <Route path="/reviews/:id/builder" element={<ReviewBuilder />} />
+                <Route path="/reviews/:id/builder/package" element={<PackageBuilder />} />
                 <Route path="/reviews/:id/builder/:section" element={<BuilderPlaceholder />} />
                 <Route path="/reviews/:id" element={<ReviewDetails />} />
                 <Route path="/reviews/:id/tasks" element={<TaskList />} />

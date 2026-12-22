@@ -123,6 +123,14 @@ export const reviews = {
     return reviews.update(id, { reviewState });
   },
 
+  // Digital Review Package (builder 5623:388655): { phase: 'projects' | 'content',
+  // projectIds, projectsSavedAt, content: { [projectId]: { entityIds, savedAt } }, complete }.
+  async savePackage(id, patch) {
+    await delay(500, 900);
+    const prev = reviews.get(id)?.package || { phase: 'projects', projectIds: [], content: {} };
+    return reviews.update(id, { package: { ...prev, ...patch } });
+  },
+
   async unpublish(id) {
     await delay(300, 600);
     return reviews.update(id, { status: 'draft', reviewState: undefined });

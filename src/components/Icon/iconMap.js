@@ -42,6 +42,11 @@ import {
   TaskListSquareLtrRegular,
   TextAlignLeftRegular,
   WarningRegular,
+  FolderRegular,
+  ChevronRightRegular,
+  DatabaseLinkRegular,
+  SearchRegular,
+  TableRegular,
 } from '@fluentui/react-icons';
 // Figma-exported status icons (published Review Details, 244427:59943).
 import inProgressUrl from '../../assets/status-in-progress.svg';
@@ -75,7 +80,12 @@ export const ICONS = {
   error: ErrorCircleFilled,
   eye: EyeRegular,
   'eye-off': EyeOffRegular,
+  folder: FolderRegular,
   'folder-search': FolderSearchRegular,
+  'chevron-right': ChevronRightRegular,
+  project: DatabaseLinkRegular,
+  search: SearchRegular,
+  table: TableRegular,
   info: InfoRegular,
   'in-progress': inProgressUrl,
   lock: LockClosedRegular,

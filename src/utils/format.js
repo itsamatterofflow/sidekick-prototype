@@ -24,6 +24,17 @@ export function formatYmd(ymd) {
 }
 
 /** '2025-05-31T14:30:00Z' → 'Posted 05/31/25 at 2:30pm' (Home comment cards). */
+// "a second ago", "5 minutes ago", "2 hours ago", else the date (DRP "Saved a second ago").
+export function formatAgo(iso, now = new Date()) {
+  const s = Math.max(0, Math.round((now - new Date(iso)) / 1000));
+  if (s < 45) return 'a second ago';
+  const m = Math.round(s / 60);
+  if (m < 60) return m === 1 ? 'a minute ago' : `${m} minutes ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return h === 1 ? 'an hour ago' : `${h} hours ago`;
+  return 'on ' + formatStamp(iso);
+}
+
 export function formatPosted(iso) {
   if (!iso) return '';
   const d = new Date(iso);

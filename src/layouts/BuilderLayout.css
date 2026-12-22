@@ -43,3 +43,9 @@
     gap: var(--space-xxs) var(--space-xl);
   }
 }
+
+.builder__body--single {
+  grid-template-areas: 'main';
+  grid-template-columns: minmax(0, 1000px);
+  justify-content: center;
+}

@@ -24,3 +24,21 @@
   font-weight: 500;
   line-height: var(--leading-none);
 }
+
+.page-header__crumbs {
+  display: inline-flex;
+  gap: var(--space-xs);
+  align-items: center;
+  font-size: var(--text-body-lg);
+  color: var(--on-surface-variant);
+}
+
+.page-header__crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-header__crumbs a:hover {
+  color: var(--on-surface);
+  text-decoration: underline;
+}

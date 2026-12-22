@@ -1,6 +1,7 @@
 .toasts {
+  /* Below the top bar + page header (48 + 56px) so toasts never cover header actions. */
   position: fixed;
-  top: var(--space-md);
+  top: calc(104px + var(--space-md));
   right: var(--space-md);
   z-index: 900;
   display: grid;
