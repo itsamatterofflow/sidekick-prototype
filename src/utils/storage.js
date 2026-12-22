@@ -57,6 +57,12 @@ export const reviews = {
   list: () => [...data().reviews].sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt)),
   get: (id) => data().reviews.find((r) => r.id === id) || null,
 
+  /** Same as list, with a short fake delay (loading state). */
+  async loadAll() {
+    await delay(250, 500);
+    return reviews.list();
+  },
+
   /** Same as get, with a short fake delay so screens show their loading state. */
   async load(id) {
     await delay(250, 500);

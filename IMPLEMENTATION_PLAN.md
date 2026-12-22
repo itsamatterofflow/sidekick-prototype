@@ -12,7 +12,7 @@
   library: page list, session, buttons metadata, 2 variable defs) + 4 failed (2 on the old file
   key, 2 variable-defs calls on page nodes). Cache: `.figma-cache/`, references:
   `design-reference/`.
-- Last updated: 2026-12-22. Current step: **5 (Home list).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list. QA scripts: `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details` (all pass).
+- Last updated: 2026-12-22. Current step: **6 (Sign in).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list, Lead multi-select, 5 Home list. QA scripts: `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details` (all pass).
 
 ## 1. Inventory
 
@@ -184,6 +184,7 @@ Not designed (built from existing patterns, flagged in the UI code comments):
 - Home list.
 
 Deviations:
+- Step 5 (Home, not designed): Drafts and Published groups of card rows (name, ID, modified time, lead avatars, Draft or review-state tag), empty state with New review, loading skeleton. Temporary until Home (3049:196282) is in scope.
 - Lead is a multi-select (decided 2026-12-22): reviews store `leadIds`; the builder uses the library checkbox list; the published page lists every lead like Figma. Data version 2 re-seeds old demo data automatically.
 - Date chips read "Locks / Closes <date>" for future dates and "Locked / Closed <date>" once passed (Figma always says Locked/Closed).
 - State select offers Accepting Comments (Figma "In Progress" icon), Locked and Closed; the last two use Fluent icons until Review States (8408:573) is in scope. Changing it shows a toast.

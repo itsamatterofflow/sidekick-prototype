@@ -55,7 +55,7 @@ step('404 for unknown builder section and route');
 await page.getByText('Demo', { exact: true }).click();
 await page.getByLabel('Data state').selectOption('empty');
 await page.getByRole('button', { name: 'Load state' }).click();
-await page.getByText('No reviews yet.').waitFor();
+await page.getByRole('heading', { name: 'No reviews yet' }).waitFor();
 step('demo panel loads empty state');
 await page.getByRole('button', { name: 'Reset demo' }).click();
 await page.getByRole('link', { name: 'Thermal Control System CDR' }).waitFor();

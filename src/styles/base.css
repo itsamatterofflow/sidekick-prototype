@@ -70,3 +70,9 @@ a {
     animation-duration: 0.01ms !important;
   }
 }
+
+.page--center {
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+}

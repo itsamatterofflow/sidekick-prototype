@@ -159,9 +159,10 @@ step('published review: builder routes redirect to details');
 await page.goto(base + '/');
 await page.getByText('Thermal Control System CDR').waitFor();
 assert(
-  (await page.locator('li', { hasText: 'Thermal Control System CDR' }).textContent()).includes(
-    'Published',
-  ),
+  (await page
+    .getByRole('region', { name: /Published/ })
+    .getByRole('link', { name: /Thermal Control System CDR/ })
+    .count()) === 1,
   'home not updated',
 );
 step('home lists it as Published');
