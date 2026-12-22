@@ -50,11 +50,18 @@ export function reset() {
 export const currentState = () => data().state;
 export const people = () => data().people;
 export const personById = (id) => data().people.find((p) => p.id === id) || null;
+export const currentUser = () => personById(data().currentUserId);
 
 // ---------- reviews ----------
 export const reviews = {
   list: () => [...data().reviews].sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt)),
   get: (id) => data().reviews.find((r) => r.id === id) || null,
+
+  /** Same as get, with a short fake delay so screens show their loading state. */
+  async load(id) {
+    await delay(250, 500);
+    return reviews.get(id);
+  },
 
   async createDraft() {
     await delay(300, 600);

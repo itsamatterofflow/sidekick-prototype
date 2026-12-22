@@ -40,7 +40,7 @@ for (const [link, title] of [
   ['Digital Review Package', 'Digital Review Package builder'],
   ['Tasks', 'Task List builder'],
 ]) {
-  await page.getByRole('link', { name: link, exact: true }).click();
+  await page.getByRole('link', { name: new RegExp(`^${link} (Start|Edit)`) }).click();
   await page.getByRole('heading', { name: title }).waitFor();
   await page.getByRole('link', { name: 'Back to Review Details' }).click();
 }

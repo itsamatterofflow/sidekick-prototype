@@ -1,0 +1,99 @@
+/* Review Details form (5624:9029). Field rows 24px apart horizontally, ~44px vertically. */
+.rb-form {
+  background: var(--surface-variant);
+}
+
+.rb-form__fields,
+.rb-form[aria-busy='true'] {
+  display: grid;
+  gap: var(--space-xxxxl);
+}
+
+.rb-form__fields {
+  gap: calc(var(--space-xxxxl) + var(--space-xxs)); /* 44px between rows in Figma */
+}
+
+.rb-required-note {
+  margin-bottom: calc((var(--space-xxxxl) + var(--space-xxs)) * -1 + var(--space-sm));
+  font-size: var(--text-body-md);
+  color: var(--on-surface);
+}
+
+.rb-required-note span {
+  margin-right: var(--space-sm);
+  color: var(--red-100);
+}
+
+.rb-row {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.rb-row--name {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+}
+
+.rb-row--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rb-id {
+  display: grid;
+  gap: var(--space-xxs);
+}
+
+.rb-id__value {
+  display: flex;
+  gap: var(--space-xxxxl);
+  align-items: center;
+  font-size: var(--text-body-lg);
+  color: var(--on-surface-variant);
+}
+
+.rb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xxxl);
+  justify-content: center;
+  margin: var(--space-xs) 0 0;
+  font-size: var(--text-body-md);
+}
+
+.rb-meta__item {
+  display: flex;
+  gap: var(--space-xxxxs);
+  align-items: center;
+}
+
+.rb-meta dt {
+  color: var(--on-surface-variant);
+}
+
+.rb-meta dd {
+  display: flex;
+  gap: var(--space-xxxxs);
+  align-items: center;
+  margin: 0;
+}
+
+.rb-meta__time {
+  color: var(--on-surface-variant);
+}
+
+.rb-save {
+  font-size: var(--text-body-md);
+  color: var(--on-surface-variant);
+}
+
+.rb-confirm-name {
+  color: var(--on-surface);
+}
+
+@media (width <= 720px) {
+  .rb-row--three,
+  .rb-row--name {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

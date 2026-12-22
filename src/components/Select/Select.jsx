@@ -3,7 +3,8 @@
 // Comments") in the published header (size 'sm').
 // Props: id, labelId (from Field) or aria-label, options [{ value, label, icon? }], value,
 // onChange(value), onBlur(), placeholder, leadingIcon, heading (menu group label),
-// invalid, disabled, size 'md' | 'sm', aria-describedby, className.
+// invalid, disabled, size 'md' | 'sm', aria-describedby, className, triggerRef (callback
+// ref to the trigger button, e.g. to focus it on a failed submit).
 import { useEffect, useId, useRef, useState } from 'react';
 import Icon from '../Icon/Icon.jsx';
 import '../Field/Field.css';
@@ -23,6 +24,7 @@ export default function Select({
   disabled,
   size = 'md',
   className = '',
+  triggerRef: externalRef,
   'aria-label': ariaLabel,
   'aria-describedby': describedBy,
 }) {
@@ -115,7 +117,10 @@ export default function Select({
   return (
     <div className={`select select--${size} ${className}`} ref={wrapRef}>
       <button
-        ref={triggerRef}
+        ref={(el) => {
+          triggerRef.current = el;
+          if (typeof externalRef === 'function') externalRef(el);
+        }}
         id={baseId}
         type="button"
         className={`control select__trigger ${open ? 'select__trigger--open' : ''} ${invalid ? 'control--invalid' : ''} ${disabled ? 'control--disabled' : ''}`}

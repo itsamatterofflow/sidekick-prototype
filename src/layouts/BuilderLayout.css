@@ -1,0 +1,45 @@
+.builder {
+  min-height: 100%;
+  background: var(--surface-variant);
+}
+
+.builder__body {
+  display: grid;
+  grid-template-areas: 'main steps';
+  grid-template-columns: minmax(0, 994px) minmax(280px, 350px);
+  gap: var(--space-xxxl);
+  padding: var(--space-xxxl);
+}
+
+.builder__main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.builder__steps {
+  grid-area: steps;
+}
+
+@media (width <= 1024px) {
+  .builder__body {
+    grid-template-areas:
+      'steps'
+      'main';
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+  }
+}
+
+@media (width <= 600px) {
+  .builder__body {
+    padding: var(--space-md);
+  }
+}
+
+@media (width <= 1024px) {
+  .builder__steps .step-list {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-xxs) var(--space-xl);
+  }
+}

@@ -8,11 +8,11 @@
   Figma "Style Guide" file `69wPA4QH9n4Lh1Bqew7QaU`).
 - Not used: `~/Downloads/Sidekick Design Updates.fig` (sprint history, 146k layers) and
   `Sidekick Planning.fig`. Ignored by git.
-- Figma MCP calls so far: 21 successful (step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
+- Figma MCP calls so far: 24 successful (step 3: builder screen + nav metadata, logo `download_assets` on 5623:7710; step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
   library: page list, session, buttons metadata, 2 variable defs) + 4 failed (2 on the old file
   key, 2 variable-defs calls on page nodes). Cache: `.figma-cache/`, references:
   `design-reference/`.
-- Last updated: 2026-12-22. Current step: **3 (Review Builder / Review Details).** Done: 1 scaffold, 2 component design system (`/design-system`; `flow-components.mjs` + `flow-scaffold.mjs` pass).
+- Last updated: 2026-12-22. Current step: **4 (Published Review Details + task list).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details. QA scripts: `flow-scaffold`, `flow-components`, `flow-review-builder` (all pass).
 
 ## 1. Inventory
 
@@ -184,6 +184,11 @@ Not designed (built from existing patterns, flagged in the UI code comments):
 - Home list.
 
 Deviations:
+- Step 3 (Review Details): autosave with a "Saving… / Draft saved" note next to Publish; inline validation (required fields, name ≤ 120 chars, locking date today or later, closing on/after locking); Publish shows a warning toast and focuses the first invalid field, then a confirm dialog, loading button, success toast, and opens the published page. None of this is in Figma.
+- Header S mark is cropped from the exported Sidekick wordmark image (`src/assets/sidekick-logo.png`), not a separate Figma asset.
+- Steps other than the current one show "Start"; Review Details shows "Edit" when another step is open (Figma only shows the Review Details state).
+- Textareas keep a vertical resize handle (not in Figma) for long text.
+- Below 1024px the step list moves above the form as a 2-column grid; below 720px form rows stack.
 - Focus ring uses `--on-primary-variant` (dark blue) instead of `--outline-container`: the light blue failed WCAG 3:1 for focus indicators, and the library "Focused" samples show a dark ring.
 - Header logos are gray "logo" stand-ins until the Figma assets are exported (step 3, `download_assets`).
 - Avatars show initials on a tone instead of photos (no photo assets).
