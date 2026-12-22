@@ -1,0 +1,285 @@
+/*
+ * Design tokens — imported from the Figma "Style Guide" file (variables + text styles).
+ * Source: https://www.figma.com/design/69wPA4QH9n4Lh1Bqew7QaU/Style-Guide
+ *
+ * Layers:
+ *   1. Primitives   (Figma collection "2 colors", mode "vitech")
+ *   2. Semantic     (Figma collection "3 tokens", modes light / dark)
+ *        light is the default; dark applies under [data-theme="dark"]
+ *   3. Units        (Figma collection "3 units", modes compact / spacious)
+ *        compact is the default; spacious applies under [data-density="spacious"]
+ *   4. Typography   (Figma local text styles + library label styles)
+ *   5. Shape        (radius / focus ring from the library's button spec)
+ */
+
+/* Font used by all text styles (Instrument Sans) */
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap');
+
+:root {
+  /* ---------- 1. Primitives ---------- */
+
+  /* base */
+  --black-100: #000000;
+  --black-095: #0d0d0d;
+  --black-090: #1a1a1a;
+  --black-085: #262626;
+  --black-080: #333333;
+  --black-065: #595959;
+  --black-060: #666666;
+  --black-055: #737373;
+  --black-050: #7f7f7f;
+  --black-030: #b3b3b3;
+  --black-020: #cccccc;
+  --black-015: #d9d9d9;
+  --black-010: #e6e6e6;
+  --black-005: #f2f2f2;
+  --white: #ffffff;
+
+  /* contrast */
+  --gray-200: #0f1012;
+  --gray-195: #16171a;
+  --gray-190: #1e1f22;
+  --gray-185: #242729;
+  --gray-180: #2b2e30;
+  --gray-170: #393d41;
+  --gray-160: #464c50;
+  --gray-150: #545a5f;
+  --gray-140: #62696e;
+  --gray-130: #70797e;
+  --gray-120: #7d878e;
+  --gray-100: #99a5ac;
+  --gray-095: #9eaab1;
+  --gray-090: #a3afb5;
+  --gray-085: #a8b2b8;
+  --gray-080: #adb7bd;
+  --gray-065: #adb7bd;
+  --gray-060: #c2c9cd;
+  --gray-055: #c7ced2;
+  --gray-050: #cbd2d5;
+  --gray-030: #e1e5e7;
+  --gray-020: #ebedee;
+  --gray-015: #f0f2f3;
+  --gray-010: #f5f7f7;
+  --gray-005: #fafafb;
+
+  /* primary */
+  --blue-195: #041730;
+  --blue-190: #051f3b;
+  --blue-185: #052646;
+  --blue-180: #052d51;
+  --blue-160: #054b7c;
+  --blue-140: #096aa0;
+  --blue-130: #097ab8;
+  --blue-120: #0588d3;
+  --blue-110: #0798e8;
+  --blue-100: #05a6ff;
+  --blue-095: #12abff;
+  --blue-090: #1eafff;
+  --blue-085: #2ab3ff;
+  --blue-080: #37b8ff;
+  --blue-065: #5cc5ff;
+  --blue-060: #69caff;
+  --blue-055: #76ceff;
+  --blue-050: #81d2ff;
+  --blue-030: #b4e5ff;
+  --blue-020: #cdedff;
+  --blue-015: #daf2ff;
+  --blue-010: #e6f7ff;
+  --blue-005: #f2faff;
+
+  /* secondary */
+  --yellow-190: #331a0a;
+  --yellow-170: #604408;
+  --yellow-150: #8e6e05;
+  --yellow-125: #c3a605;
+  --yellow-120: #cfb004;
+  --yellow-115: #dbba03;
+  --yellow-110: #e8c502;
+  --yellow-100: #ffd800;
+  --yellow-090: #ffdc1a;
+  --yellow-070: #ffe44d;
+  --yellow-060: #ffe866;
+  --yellow-050: #ffeb7f;
+  --yellow-030: #fff4b3;
+  --yellow-020: #fff7cc;
+  --yellow-015: #fff9d9;
+  --yellow-010: #fffce6;
+  --yellow-005: #fffdf2;
+
+  /* alt */
+  --red-195: #0b0104;
+  --red-190: #160207;
+  --red-180: #2a030e;
+  --red-185: #4a0618;
+  --red-120: #a90e37;
+  --red-100: #d31145;
+  --red-090: #d82958;
+  --red-060: #e5708f;
+  --red-050: #e887a1;
+  --red-030: #f2b8c8;
+  --red-015: #f9dce3;
+  --red-005: #fdf3f5;
+
+  /* ---------- 2. Semantic (light) ---------- */
+  --outline: var(--gray-020);
+  --outline-variant: var(--black-015);
+  --outline-container: var(--blue-020);
+  --surface: var(--white);
+  --surface-variant: var(--gray-005);
+  --surface-container: var(--blue-010);
+  --surface-dim: var(--gray-020);
+  --inverse-surface: var(--gray-195);
+  --surface-high-contrast: var(--gray-015);
+  --on-surface: var(--gray-180);
+  --on-surface-variant: var(--gray-130);
+  --on-surface-container: var(--gray-100);
+  --on-inverse-surface: var(--white);
+  --secondary: #ffd800;
+  --primary: var(--blue-110);
+  --primary-variant: var(--blue-015);
+  --primary-container: var(--blue-130);
+  --on-primary: var(--blue-005);
+  --on-primary-variant: var(--blue-160);
+  --on-primary-container: var(--blue-185);
+  --primary-outline: var(--blue-050);
+  --primary-outline-variant: var(--blue-110);
+  --success: #16ad25;
+  --success-variant: #dcf3df;
+  --success-container: #73ce7c;
+  --on-success: #f3fbf4;
+  --on-success-variant: #124f1a;
+  --on-success-container: #124f1a;
+
+  /* ---------- 3. Units (compact) ---------- */
+  --space-none: 0px;
+  --space-xxxxs: 4px;
+  --space-xxxs: 6px;
+  --space-xxs: 8px;
+  --space-xs: 10px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-xxl: 28px;
+  --space-xxxl: 32px;
+  --space-xxxxl: 36px;
+
+  /* ---------- 4. Typography ---------- */
+  --font-display: 'Instrument Sans', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+
+  --text-display-lg: 128px;
+  --text-display-md: 96px;
+  --text-display-sm: 64px;
+  --text-body-lg: 14px;
+  --text-body-md: 12px;
+  --text-body-sm: 10px;
+  /* label styles: from the Vitech UI Library (buttons use label/md) */
+  --text-label-md: 14px;
+
+  /* ---------- 5. Shape (not Figma variables; from the library's button spec) ---------- */
+  --radius-control: 6px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --focus-ring-color: var(--outline-container);
+  --shadow-overlay: 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+/* ---------- 2. Semantic (dark) ---------- */
+[data-theme='dark'] {
+  --outline: var(--black-080);
+  --outline-variant: var(--black-080);
+  --outline-container: var(--blue-130);
+  --surface: var(--gray-190);
+  --surface-variant: var(--gray-195);
+  --surface-container: var(--blue-180);
+  --surface-dim: var(--black-100);
+  --inverse-surface: var(--white);
+  --surface-high-contrast: var(--gray-200);
+  --on-surface: var(--gray-010);
+  --on-surface-variant: var(--gray-130);
+  --on-surface-container: var(--gray-020);
+  --on-inverse-surface: var(--gray-195);
+  --secondary: #ffffff;
+  --primary: var(--blue-100);
+  --primary-variant: var(--blue-130);
+  --primary-container: var(--blue-185);
+  --on-primary: var(--blue-190);
+  --on-primary-variant: var(--blue-195);
+  --on-primary-container: var(--blue-015);
+  --primary-outline: var(--blue-180);
+  --primary-outline-variant: var(--blue-180);
+  --success: #ffffff;
+  --success-variant: #ffffff;
+  --success-container: #ffffff;
+  --on-success: var(--blue-195);
+  --on-success-variant: var(--blue-195);
+  --on-success-container: var(--blue-015);
+}
+
+/* ---------- 3. Units (spacious) ---------- */
+[data-density='spacious'] {
+  --space-none: 0px;
+  --space-xxxxs: 8px;
+  --space-xxxs: 10px;
+  --space-xxs: 12px;
+  --space-xs: 16px;
+  --space-sm: 18px;
+  --space-md: 20px;
+  --space-lg: 24px;
+  --space-xl: 30px;
+  --space-xxl: 36px;
+  --space-xxxl: 52px;
+  --space-xxxxl: 64px;
+}
+
+/* ---------- 4. Text style classes (line-height: auto in Figma = normal) ---------- */
+.text-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.text-display-md {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.text-display-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.text-body-lg {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.text-body-md {
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.text-body-sm {
+  font-family: var(--font-body);
+  font-size: var(--text-body-sm);
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 0;
+}
+.text-label-md {
+  font-family: var(--font-body);
+  font-size: var(--text-label-md);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+}

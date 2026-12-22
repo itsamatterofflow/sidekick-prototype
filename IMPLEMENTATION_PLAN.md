@@ -8,10 +8,11 @@
   Figma "Style Guide" file `69wPA4QH9n4Lh1Bqew7QaU`).
 - Not used: `~/Downloads/Sidekick Design Updates.fig` (sprint history, 146k layers) and
   `Sidekick Planning.fig`. Ignored by git.
-- Figma MCP calls so far: 6 successful (MLP: session, page list, Login metadata, 2 screenshots;
-  library: page list) + 2 failed on the old file key. Cache: `.figma-cache/`, references:
+- Figma MCP calls so far: 14 successful (MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
+  library: page list, session, buttons metadata, 2 variable defs) + 4 failed (2 on the old file
+  key, 2 variable-defs calls on page nodes). Cache: `.figma-cache/`, references:
   `design-reference/`.
-- Last updated: 2026-12-22. Current step: **1 (plan), waiting for approval.**
+- Last updated: 2026-12-22. Current step: **2 (component design system).** Step 1 (scaffold) done: lint, build and `scripts/qa/flow-scaffold.mjs` pass.
 
 ## 1. Inventory
 
@@ -67,29 +68,40 @@ Login Assistance dialog), sign-out, the 404 page.
 
 ## 2. Steps (one commit each, stop after each)
 
-1. Scaffold: Vite + React + react-router, ESLint 9 + jsx-a11y + Prettier, tokens.css + base.css,
-   lazy routes, error boundary, 404, `storage.js` (fake auth/data), demo panel + `window.__app.seed`.
-2. Core components from the Vitech library: Button, TextField (incl. password show/hide, inline
-   error), Banner/alert, Dialog (native `<dialog>`), Spinner, Toast, Skeleton, Icon + `iconMap.js`,
-   AuthLayout (card on gray).
-3. Flow: **Sign in**: all 6 states, validation, loading, wrong-credentials error, no-license
-   screen, Login Assistance dialog, Session Recovery modal (triggered from the demo panel).
-4. Flow: Primary Navigation + Home (app shell).
-5. Flow: Notifications.
-6. Flow: All Reviews → Review Details [Published].
-7. Flow: Review Builder (Review Details → Digital Review Package Builder → Task List Builder).
-8. Flow: Task Page / Task Execution (+ Commenting, Entity Centric, Properties/Attributes/Parameters,
-   Table, Matrix). Probably splits into 2–3 steps.
-9. Flow: All Tasks.
-10. Flow: All Conversations.
-11. Flow: Administrative.
-12. QA pass: axe, keyboard, reduced motion, 1024/1280/1440 (+375 for sign-in), dark mode if in
-    scope, list of mismatches.
-13. README, Vitest tests (storage, validation), deploy (only when you approve it).
+Scope set by you on 2026-12-22: start with the **Review Builder**. Other pages wait until you send
+their screens.
 
-Every flow step includes loading, empty and error states (from the Error States page where it has
-them), focus management, a Playwright click-through in `scripts/qa/flow-<name>.mjs`, and
-a 1440 screenshot compared with the Figma reference.
+1. Scaffold: Vite + React + react-router, ESLint 9 + jsx-a11y + Prettier + Stylelint (token rule,
+   4b), tokens.css + base.css, lazy routes, error boundary, 404, `storage.js` (fake auth/data),
+   demo panel + `window.__app.seed`.
+2. Component design system from the Vitech library, styled only with tokens.css (4b), with a
+   `/design-system` page that shows every component and state: Button (primary, secondary,
+   subtle), TextField, TextArea, Select (with person icon), DatePicker field, Tag/Badge
+   (Current, Start, Static, Coming soon!), Card, Accordion section, Stepper item, Dialog
+   (native `<dialog>`), Toast, Spinner, Skeleton, Avatar, Icon + `iconMap.js`, AppHeader,
+   PageHeader.
+3. Flow: **Review Builder / Review Details** (5624:9029): the form (Review Name*, Review ID +
+   type tag, Lead*, Locking Date*, Closing Date*, Purpose, Description, Guidance), the side
+   stepper (Review Details · Lens · Digital Review Package · Tasks · Workflow "Coming soon!"),
+   created/modified footer, autosave draft, validation on blur and on Publish, **Publish**
+   (confirm → loading → toast → published view). Placeholder screens for **Lens builder**,
+   **Digital Review Package builder** and **Task List builder**, reached from the stepper.
+4. Flow: **Published Review Details** (244427:59943): header with status select ("Accepting
+   Comments"), Static tag, Locked/Closed dates, overflow menu; collapsible Purpose / Description /
+   Guidance; cards for Lens, Digital Review Package, Tasks (→ task list) and Workflow (disabled);
+   Lead list. **Task list → Task Execution** placeholder.
+5. Home: a simple list of reviews (drafts → builder, published → details) + "New review". It's a
+   stand-in and will change.
+6. Flow: **Sign in**: default, loading, wrong-credentials error (demo `admin` / `sidekick`),
+   Forgot username/password → "For Login Assistance" dialog. Route guard and sign-out.
+7. Later (when you send screens): Primary Navigation, Notifications, All Reviews, the Task
+   pages, All Tasks, All Conversations, Administrative.
+8. QA pass: axe, keyboard, reduced motion, responsive 1024/1280/1440 plus tablet 768.
+9. README, Vitest tests (storage, validation), deploy (only when you approve it).
+
+Every flow step includes loading, empty and error states, focus management, a Playwright
+click-through in `scripts/qa/flow-<name>.mjs`, and a 1440 screenshot compared with the Figma
+reference.
 
 ## 3. Choices
 
@@ -121,10 +133,54 @@ scripts/  fig/ (offline reader)  qa/ (shoot + flow-*.mjs)
 design-reference/   Figma screenshots per state
 ```
 
-## 5. Open questions and deviations from Figma
+## 4b. Token rule (components use tokens.css only)
 
-Questions: see the chat message (numbered list). Answers go here.
+Every component and page styles itself with the `tokens.css` variables only. That means no hex/rgb
+colors, no raw spacing px and no font sizes outside `tokens.css`. Exceptions: `0`, `1px` borders,
+`100%`, and layout sizes (widths, heights) taken from the frame. Dark mode
+(`[data-theme="dark"]`) and spacious density (`[data-density="spacious"]`) then work without
+changing any component.
 
-Deviations (to date):
-- The "Important Message / Description" placeholder in Session Recovery becomes real copy
-  (for example "Your session expired. Sign in again to pick up where you left off.").
+- **Checked:** the library's button symbols (`132:2140`, `182:2582`) are bound to the same
+  Style Guide variables as `tokens.css`, with the same values. Names map by dropping the
+  collection prefix: `primary/primary` → `--primary`, `primary/on primary` → `--on-primary`,
+  `primary/primary variant` → `--primary-variant`, `surfaces/surface` → `--surface`,
+  `surfaces/outline` → `--outline`, `surfaces/on surface variant` → `--on-surface-variant`,
+  `primary/blue020|030` → `--blue-020|030` (hover/click), spacing `xxxxs|xxs|sm|xxxxl` →
+  `--space-*`. The library's decision log writes these as `--color-*`; we keep the generated
+  names without `color-`.
+- **Added to tokens.css:** `label/md` text style (`--text-label-md` + `.text-label-md`, Instrument
+  Sans 500 14/1) and a Shape group (`--radius-control: 6px`, focus ring 2px / 3px offset in
+  `--outline-container`). These come from the library, not from the Style Guide variables.
+- **Each component step:** call `get_variable_defs` once on the component's symbol frame and
+  cache it. Any variable or text style missing from `tokens.css` gets added there first, then
+  used. Primitives (`--blue-030` …) only where the library binds a primitive itself.
+- **Enforced:** the scaffold adds Stylelint (`color-no-hex`, `color-named: never`, and a
+  disallowed list for raw px in `padding|margin|gap|font-size|border-radius`), ignoring
+  `tokens.css`. `npm run lint` runs it.
+
+## 5. Answers (2026-12-22) and deviations from Figma
+
+1. Scope: the Review Builder first (see step list). Lens, Digital Review Package and Task List
+   builders are placeholders, and so is Task Execution. Home is just a list of reviews.
+2. No-license screen: later, maybe.
+3. Session Recovery: later, maybe.
+4. Demo login: `admin` / `sidekick`.
+5. Forgot username/password → "For Login Assistance" dialog.
+6. Responsive layouts (desktop down to tablet); the mobile experience comes later.
+7. Dark mode: later. The token rule keeps it cheap to add.
+8. Components match the Vitech library and use the token variables only; build a reusable
+   component design system (step 2, `/design-system` page).
+9. Icons: Fluent icons (`@fluentui/react-icons`) mapped by Figma name.
+
+Not designed (built from existing patterns, flagged in the UI code comments):
+- Publish confirmation, publish validation errors, success toast.
+- Lens / Digital Review Package / Task List builder screens, the task list and Task Execution
+  (gray labeled placeholders).
+- Home list.
+
+Deviations:
+- The two frames use different headers (the builder has the Sidekick logo + "Review Builder";
+  the published view has a blue app icon + menu + notifications). Each screen keeps its own
+  header for now, until Primary Navigation is in scope.
+- Lorem ipsum and "Review Name" in the published view become a seeded review story.

@@ -1,0 +1,31 @@
+.placeholder {
+  display: grid;
+  gap: var(--space-sm);
+  place-content: center;
+  justify-items: center;
+  min-height: 320px;
+  padding: var(--space-xxxl);
+  text-align: center;
+  color: var(--on-surface-variant);
+  background: var(--surface-high-contrast);
+  border: 1px dashed var(--outline);
+  border-radius: var(--radius-control);
+}
+
+.placeholder__tag {
+  font-size: var(--text-body-md);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.placeholder__title {
+  font-size: var(--text-label-md);
+  color: var(--on-surface);
+}
+
+.placeholder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
+}

@@ -1,0 +1,15 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "ignoreFiles": ["src/styles/tokens.css", "dist/**"],
+  "rules": {
+    "color-no-hex": true,
+    "color-named": "never",
+    "declaration-property-unit-disallowed-list": {
+      "/^(padding|margin|gap|row-gap|column-gap|font-size|border-radius)/": ["px", "rem", "em"]
+    },
+    "selector-class-pattern": null,
+    "custom-property-pattern": null,
+    "no-descending-specificity": null,
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklch"]
+  }
+}
