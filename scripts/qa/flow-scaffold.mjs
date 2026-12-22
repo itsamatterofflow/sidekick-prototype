@@ -27,7 +27,7 @@ await page.getByRole('link', { name: 'Lunar Lander Avionics PDR' }).click();
 await page.waitForURL('**/reviews/rev-82');
 step('published review opens details');
 await page.getByRole('link', { name: 'Tasks' }).click();
-await page.getByRole('link', { name: 'Open a task' }).click();
+await page.getByRole('link', { name: /Review flight computer redundancy/ }).click();
 await page.getByRole('heading', { name: 'Task Execution' }).waitFor();
 step('details → tasks → task execution placeholder');
 

@@ -1,0 +1,17 @@
+.rich-text {
+  display: grid;
+  gap: var(--space-md);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
+  color: var(--on-surface);
+}
+
+.rich-text ol {
+  padding-left: var(--space-lg);
+  margin: 0;
+}
+
+.rich-text__empty {
+  font-size: var(--text-body-lg);
+  color: var(--on-surface-variant);
+}

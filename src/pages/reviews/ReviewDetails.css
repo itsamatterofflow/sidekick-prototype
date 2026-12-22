@@ -1,0 +1,53 @@
+/* Published Review Details (244427:59943): 673px sections + 293px cards, centered. */
+.rd {
+  display: grid;
+  grid-template-columns: minmax(0, 673px) minmax(240px, 293px);
+  gap: var(--space-xxxl);
+  justify-content: center;
+}
+
+.rd__sections,
+.rd__side,
+.rd__cards {
+  display: grid;
+  gap: var(--space-xxxl);
+  align-content: start;
+}
+
+.rd__cards {
+  gap: var(--space-xl);
+}
+
+.rd__skeleton-card {
+  display: grid;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
+.rd__lead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxxs);
+  align-items: center;
+  justify-content: center;
+  margin-top: calc(var(--space-xxxl) * -1 + var(--space-xl));
+  font-size: var(--text-body-md);
+}
+
+.rd__lead-label {
+  color: var(--on-surface-variant);
+}
+
+@media (width <= 1024px) {
+  .rd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rd__cards {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-md);
+  }
+}

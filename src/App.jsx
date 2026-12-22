@@ -11,6 +11,7 @@ const NewReview = lazy(() => import('./pages/reviews/NewReview.jsx'));
 const ReviewBuilder = lazy(() => import('./pages/reviews/ReviewBuilder.jsx'));
 const BuilderPlaceholder = lazy(() => import('./pages/reviews/BuilderPlaceholder.jsx'));
 const ReviewDetails = lazy(() => import('./pages/reviews/ReviewDetails.jsx'));
+const ReviewSectionPlaceholder = lazy(() => import('./pages/reviews/ReviewSectionPlaceholder.jsx'));
 const TaskList = lazy(() => import('./pages/tasks/TaskList.jsx'));
 const TaskExecution = lazy(() => import('./pages/tasks/TaskExecution.jsx'));
 const DesignSystem = lazy(() => import('./pages/system/DesignSystem.jsx'));
@@ -31,6 +32,7 @@ export default function App() {
               <Route path="/reviews/:id" element={<ReviewDetails />} />
               <Route path="/reviews/:id/tasks" element={<TaskList />} />
               <Route path="/reviews/:id/tasks/:taskId" element={<TaskExecution />} />
+              <Route path="/reviews/:id/:section" element={<ReviewSectionPlaceholder />} />
               <Route path="/design-system" element={<DesignSystem />} />
               <Route path="*" element={<NotFound />} />
             </Routes>

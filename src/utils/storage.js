@@ -105,6 +105,16 @@ export const reviews = {
     return updated;
   },
 
+  async setReviewState(id, reviewState) {
+    await delay(200, 400);
+    return reviews.update(id, { reviewState });
+  },
+
+  async unpublish(id) {
+    await delay(300, 600);
+    return reviews.update(id, { status: 'draft', reviewState: undefined });
+  },
+
   async publish(id) {
     await delay();
     return reviews.update(id, { status: 'published', reviewState: 'Accepting Comments' });

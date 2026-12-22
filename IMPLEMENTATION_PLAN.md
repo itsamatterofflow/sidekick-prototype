@@ -8,11 +8,11 @@
   Figma "Style Guide" file `69wPA4QH9n4Lh1Bqew7QaU`).
 - Not used: `~/Downloads/Sidekick Design Updates.fig` (sprint history, 146k layers) and
   `Sidekick Planning.fig`. Ignored by git.
-- Figma MCP calls so far: 24 successful (step 3: builder screen + nav metadata, logo `download_assets` on 5623:7710; step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
+- Figma MCP calls so far: 26 successful (step 4: 2 × `download_assets` on 244427:59943 for the app icon (cropped from the 2× render) and the "In Progress" status SVG; step 3: builder screen + nav metadata, logo `download_assets` on 5623:7710; step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
   library: page list, session, buttons metadata, 2 variable defs) + 4 failed (2 on the old file
   key, 2 variable-defs calls on page nodes). Cache: `.figma-cache/`, references:
   `design-reference/`.
-- Last updated: 2026-12-22. Current step: **4 (Published Review Details + task list).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details. QA scripts: `flow-scaffold`, `flow-components`, `flow-review-builder` (all pass).
+- Last updated: 2026-12-22. Current step: **5 (Home list).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list. QA scripts: `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details` (all pass).
 
 ## 1. Inventory
 
@@ -184,6 +184,13 @@ Not designed (built from existing patterns, flagged in the UI code comments):
 - Home list.
 
 Deviations:
+- Step 4 (published Review Details): the lead line shows the review's one Lead; Figma lists four people under "Lead:" (open question: several leads, or the review team?).
+- Date chips read "Locks / Closes <date>" for future dates and "Locked / Closed <date>" once passed (Figma always says Locked/Closed).
+- State select offers Accepting Comments (Figma "In Progress" icon), Locked and Closed; the last two use Fluent icons until Review States (8408:573) is in scope. Changing it shows a toast.
+- ⋮ menu (not designed): Copy link, Move back to draft.
+- The top-bar menu button goes Home and the notifications pill shows a "coming later" toast until Primary Navigation and Notifications are in scope.
+- Lens and Digital Review Package cards open placeholders; the task list (not designed) is card rows with assignee + status tag, and each task opens the Task Execution placeholder.
+- Below 1024px the cards move under the sections (single column, DOM order kept for keyboard users).
 - Step 3 (Review Details): autosave with a "Saving… / Draft saved" note next to Publish; inline validation (required fields, name ≤ 120 chars, locking date today or later, closing on/after locking); Publish shows a warning toast and focuses the first invalid field, then a confirm dialog, loading button, success toast, and opens the published page. None of this is in Figma.
 - Header S mark is cropped from the exported Sidekick wordmark image (`src/assets/sidekick-logo.png`), not a separate Figma asset.
 - Steps other than the current one show "Start"; Review Details shows "Edit" when another step is open (Figma only shows the Review Details state).

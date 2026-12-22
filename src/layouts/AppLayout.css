@@ -1,0 +1,14 @@
+.app-layout {
+  min-height: 100%;
+  background: var(--surface-variant);
+}
+
+.app-layout__main {
+  padding: var(--space-xxxl);
+}
+
+@media (width <= 600px) {
+  .app-layout__main {
+    padding: var(--space-md);
+  }
+}

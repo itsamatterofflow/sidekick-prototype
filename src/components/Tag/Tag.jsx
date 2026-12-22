@@ -1,6 +1,6 @@
 // Figma: status tags in Review Builder (Current, Start, Static Review, Coming soon!) and the
 // published header (Static, Locked/Closed date chips). Props: tone 'neutral' | 'primary' |
-// 'container' | 'soon' | 'outline', size 'sm' (24px) | 'md' (40px), icon, children.
+// 'container' | 'soon' | 'outline' | 'success', size 'sm' (24px) | 'md' (40px), icon, children.
 import Icon from '../Icon/Icon.jsx';
 import './Tag.css';
 

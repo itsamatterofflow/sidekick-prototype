@@ -47,3 +47,8 @@
 .tag--outline svg {
   color: var(--on-surface-variant);
 }
+
+.tag--success {
+  color: var(--on-success-variant);
+  background: var(--success-variant);
+}

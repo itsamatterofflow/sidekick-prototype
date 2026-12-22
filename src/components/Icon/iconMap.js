@@ -1,5 +1,6 @@
 // Figma icon name → Fluent UI icon (MIT, @fluentui/react-icons). Swap a licensed set in here.
 // Keys are the names used in the Sidekick MLP frames (Icon Library page 6514:1327962).
+// A string value is an image URL (an icon exported from Figma) rather than a Fluent icon.
 import {
   AddRegular,
   AlertRegular,
@@ -18,6 +19,7 @@ import {
   FlowRegular,
   FolderSearchRegular,
   InfoRegular,
+  LockClosedRegular,
   LightbulbRegular,
   MoreVerticalRegular,
   NavigationRegular,
@@ -26,6 +28,8 @@ import {
   TaskListSquareLtrRegular,
   WarningRegular,
 } from '@fluentui/react-icons';
+// Figma-exported status icons (published Review Details, 244427:59943).
+import inProgressUrl from '../../assets/status-in-progress.svg';
 
 export const ICONS = {
   add: AddRegular,
@@ -43,6 +47,8 @@ export const ICONS = {
   'eye-off': EyeOffRegular,
   'folder-search': FolderSearchRegular,
   info: InfoRegular,
+  'in-progress': inProgressUrl,
+  lock: LockClosedRegular,
   lens: ScanCameraRegular,
   lightbulb: LightbulbRegular,
   menu: NavigationRegular,

@@ -8,6 +8,18 @@ export default function Icon({ name, size = 20, label, className }) {
     if (import.meta.env.DEV) console.warn(`Icon "${name}" is not in iconMap.js`);
     return null;
   }
+  if (typeof Glyph === 'string') {
+    return (
+      <img
+        src={Glyph}
+        width={size}
+        height={size}
+        alt={label || ''}
+        className={className}
+        style={{ objectFit: 'contain' }}
+      />
+    );
+  }
   return (
     <Glyph
       className={className}
