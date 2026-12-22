@@ -11,9 +11,8 @@ import Skeleton from '../../components/Skeleton/Skeleton.jsx';
 import Tag from '../../components/Tag/Tag.jsx';
 import { personById, reviews } from '../../utils/storage.js';
 import NotFound from '../system/NotFound.jsx';
+import { STATUS_TONE } from './taskStatus.js';
 import './Tasks.css';
-
-const STATUS_TONE = { 'Not started': 'neutral', 'In progress': 'primary', Complete: 'success' };
 
 export default function TaskList() {
   const { id } = useParams();

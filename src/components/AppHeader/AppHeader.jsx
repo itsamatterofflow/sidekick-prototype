@@ -2,7 +2,8 @@
 // "Review Builder") and in published Review Details (244427:59943, variant "app": app icon +
 // menu + page title + notifications). Primary Navigation (4934:62187) will replace this later.
 // Props: variant 'builder' | 'app', title, user (person), notifications (number),
-// onMenu(), onNotifications(), logo (node; until the Figma logo asset is exported).
+// onMenu(), onNotifications(), logo (node), children (toolbar shown instead of the title,
+// e.g. Home's facet / filter / sort controls in 244424:21604).
 import { Link } from 'react-router';
 import Avatar from '../Avatar/Avatar.jsx';
 import Button from '../Button/Button.jsx';
@@ -17,6 +18,7 @@ export default function AppHeader({
   onMenu,
   onNotifications,
   logo,
+  children,
 }) {
   const mark = logo || <span className="app-header__logo-placeholder">logo</span>;
   return (
@@ -42,7 +44,7 @@ export default function AppHeader({
               aria-label="Open navigation"
               onClick={onMenu}
             />
-            <span className="app-header__title">{title}</span>
+            {children || <span className="app-header__title">{title}</span>}
           </>
         )}
       </div>

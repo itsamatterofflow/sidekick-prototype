@@ -103,3 +103,18 @@
 .select__box--on {
   color: var(--primary);
 }
+
+.select--compact .select__trigger {
+  width: auto;
+  min-height: 28px;
+  padding: 0 var(--space-xxs);
+  white-space: nowrap;
+}
+
+.select--compact .select__trigger .select__value {
+  overflow: visible;
+}
+
+.select--compact .select__menu {
+  min-width: 200px;
+}

@@ -87,7 +87,7 @@ step('Lens and Digital Review Package cards open placeholders and come back');
 await page.getByRole('link', { name: 'Tasks' }).click();
 await page.waitForURL('**/reviews/rev-82/tasks');
 await page.getByRole('link', { name: /Review flight computer redundancy/ }).waitFor();
-assert((await page.locator('.task-row').count()) === 3, 'expected 3 tasks');
+assert((await page.locator('.task-row').count()) === 5, 'expected 5 tasks');
 for (const s of ['In progress', 'Not started', 'Complete'])
   await page.getByText(s).first().waitFor();
 await page.getByRole('link', { name: /Review flight computer redundancy/ }).click();
@@ -95,7 +95,7 @@ await page.getByRole('heading', { name: 'Task Execution' }).waitFor();
 await page.getByRole('link', { name: 'Back to tasks' }).click();
 await page.getByRole('link', { name: 'Review Details' }).click();
 await page.waitForURL('**/reviews/rev-82');
-step('Tasks card → 3 tasks with status → Task Execution placeholder → back');
+step('Tasks card → 5 tasks with status → Task Execution placeholder → back');
 
 // Header buttons and menu.
 await page.getByRole('button', { name: /Notifications, 2 unread/ }).click();

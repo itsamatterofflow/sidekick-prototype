@@ -3,9 +3,15 @@
 import { buildSeed, SEED_STATES } from '../seed/index.js';
 
 const PREFIX = 'sidekick:';
-const DATA_VERSION = 2; // 2: leadId → leadIds (several leads) // bump when the data shape changes; old data is re-seeded
+const DATA_VERSION = 3; // 2: leadIds; 3: work-item fields on tasks (Home) // bump when the data shape changes; old data is re-seeded
 
-export const KEYS = { data: 'data', session: 'session', theme: 'theme' };
+export const KEYS = {
+  data: 'data',
+  session: 'session',
+  theme: 'theme',
+  homeView: 'home-view',
+  facets: 'facets',
+};
 
 export function read(key, fallback = null) {
   try {
@@ -78,6 +84,7 @@ export const reviews = {
     const review = {
       id: `rev-${nextNumber}`,
       number: nextNumber,
+      code: 'REV' + nextNumber,
       type: 'Static Review',
       status: 'draft',
       name: '',

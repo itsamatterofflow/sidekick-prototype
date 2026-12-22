@@ -19,11 +19,11 @@ const fail = (s) => {
 await page.goto(base + '/');
 await page.evaluate(() => window.__app.seed('default'));
 await page.reload();
-await page.getByRole('heading', { name: 'Reviews' }).waitFor();
-const items = await page.getByRole('listitem').count();
-items === 2 ? step('home lists 2 seeded reviews') : fail(`expected 2 reviews, got ${items}`);
+await page.locator('.work-item').first().waitFor();
+const cardCount = await page.locator('.work-item').count();
+cardCount === 9 ? step('home shows 9 work items') : fail(`expected 9 work items, got ${cardCount}`);
 
-await page.getByRole('link', { name: 'Lunar Lander Avionics PDR' }).click();
+await page.getByRole('link', { name: 'Lunar Lander Avionics PDR' }).first().click();
 await page.waitForURL('**/reviews/rev-82');
 step('published review opens details');
 await page.getByRole('link', { name: 'Tasks' }).click();
@@ -31,8 +31,7 @@ await page.getByRole('link', { name: /Review flight computer redundancy/ }).clic
 await page.getByRole('heading', { name: 'Task Execution' }).waitFor();
 step('details → tasks → task execution placeholder');
 
-await page.goto(base + '/');
-await page.getByRole('link', { name: 'New review' }).click();
+await page.goto(base + '/reviews/new');
 await page.waitForURL('**/reviews/rev-84/builder');
 step('new review creates draft rev-84 and opens builder');
 for (const [link, title] of [
@@ -55,10 +54,10 @@ step('404 for unknown builder section and route');
 await page.getByText('Demo', { exact: true }).click();
 await page.getByLabel('Data state').selectOption('empty');
 await page.getByRole('button', { name: 'Load state' }).click();
-await page.getByRole('heading', { name: 'No reviews yet' }).waitFor();
+await page.getByRole('heading', { name: 'No work items yet' }).waitFor();
 step('demo panel loads empty state');
 await page.getByRole('button', { name: 'Reset demo' }).click();
-await page.getByRole('link', { name: 'Thermal Control System CDR' }).waitFor();
+await page.locator('.work-item').first().waitFor();
 step('reset demo restores default state');
 
 console.log(errors.length ? `console errors:\n  ${errors.join('\n  ')}` : 'no console errors');

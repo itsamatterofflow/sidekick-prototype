@@ -1,16 +1,19 @@
 // Figma: app frame of the published Review Details (244427:59943): top bar with the
 // review app icon, menu, page title, notifications and avatar; page header; content.
-// Props: title (top bar), header (PageHeader props: { title, extras, actions }), children.
-import { useNavigate } from 'react-router';
+// Props: title (top bar), toolbar (node shown in the top bar instead of the title),
+// header (PageHeader props: { title, extras, actions }; optional), children.
+import { useCallback, useState } from 'react';
 import AppHeader from '../components/AppHeader/AppHeader.jsx';
+import NavDrawer from '../components/NavDrawer/NavDrawer.jsx';
 import PageHeader from '../components/PageHeader/PageHeader.jsx';
 import { useToast } from '../components/Toast/useToast.js';
 import { currentUser } from '../utils/storage.js';
 import appIcon from '../assets/review-app-icon.png';
 import './AppLayout.css';
 
-export default function AppLayout({ title, header, children }) {
-  const navigate = useNavigate();
+export default function AppLayout({ title, toolbar, header, children }) {
+  const [navOpen, setNavOpen] = useState(false);
+  const closeNav = useCallback(() => setNavOpen(false), []);
   const toast = useToast();
   return (
     <div className="app-layout">
@@ -20,7 +23,7 @@ export default function AppLayout({ title, header, children }) {
         user={currentUser()}
         notifications={2}
         logo={<img src={appIcon} alt="" width="20" height="20" />}
-        onMenu={() => navigate('/')}
+        onMenu={() => setNavOpen(true)}
         onNotifications={() =>
           toast.show({
             title: 'Notifications are coming later',
@@ -28,7 +31,10 @@ export default function AppLayout({ title, header, children }) {
             tone: 'info',
           })
         }
-      />
+      >
+        {toolbar}
+      </AppHeader>
+      <NavDrawer open={navOpen} onClose={closeNav} />
       {header && <PageHeader {...header} />}
       <main className="app-layout__main" id="main">
         {children}

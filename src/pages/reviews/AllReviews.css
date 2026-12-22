@@ -1,0 +1,116 @@
+.ar {
+  display: grid;
+  gap: var(--space-xxxl);
+  max-width: 998px;
+  margin: 0 auto;
+}
+
+.ar__group {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.ar__group-title {
+  display: flex;
+  gap: var(--space-xxs);
+  align-items: center;
+  font-size: var(--text-label-md);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+}
+
+.ar__count {
+  padding: var(--space-xxxxs) var(--space-xxs);
+  font-size: var(--text-label-sm);
+  line-height: var(--leading-none);
+  background: var(--surface-high-contrast);
+  border-radius: var(--radius-md);
+}
+
+.ar__list {
+  display: grid;
+  gap: var(--space-sm);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ar-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  gap: var(--space-md);
+  align-items: center;
+  min-height: 64px;
+  padding: var(--space-sm) var(--space-xl);
+  color: var(--on-surface);
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
+.ar-row:hover {
+  background: var(--surface-container);
+  border-color: var(--primary-variant);
+}
+
+.ar-row__icon {
+  color: var(--on-surface-variant);
+}
+
+.ar-row__main {
+  display: grid;
+  gap: var(--space-xxxs);
+  min-width: 0;
+}
+
+.ar-row__name {
+  overflow: hidden;
+  font-size: var(--text-label-md);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ar-row__meta {
+  font-size: var(--text-body-md);
+  color: var(--on-surface-variant);
+}
+
+.ar-row__leads {
+  display: flex;
+}
+
+.ar-row__leads .avatar + .avatar {
+  margin-left: calc(var(--space-xxxs) * -1);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.ar__empty {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: center;
+  padding: var(--space-xxxxl);
+  color: var(--on-surface-variant);
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
+.ar__empty-title {
+  font-size: var(--text-heading-md);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+
+@media (width <= 720px) {
+  .ar-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .ar-row__leads,
+  .ar-row > :last-child {
+    display: none;
+  }
+}

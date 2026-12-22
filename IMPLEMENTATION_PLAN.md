@@ -8,11 +8,11 @@
   Figma "Style Guide" file `69wPA4QH9n4Lh1Bqew7QaU`).
 - Not used: `~/Downloads/Sidekick Design Updates.fig` (sprint history, 146k layers) and
   `Sidekick Planning.fig`. Ignored by git.
-- Figma MCP calls so far: 26 successful (step 4: 2 × `download_assets` on 244427:59943 for the app icon (cropped from the 2× render) and the "In Progress" status SVG; step 3: builder screen + nav metadata, logo `download_assets` on 5623:7710; step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
+- Figma MCP calls so far: 28 successful (step 5b: Home 244424:21604 metadata + screenshot; step 4: 2 × `download_assets` on 244427:59943 for the app icon (cropped from the 2× render) and the "In Progress" status SVG; step 3: builder screen + nav metadata, logo `download_assets` on 5623:7710; step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
   library: page list, session, buttons metadata, 2 variable defs) + 4 failed (2 on the old file
   key, 2 variable-defs calls on page nodes). Cache: `.figma-cache/`, references:
   `design-reference/`.
-- Last updated: 2026-12-22. Current step: **6 (Sign in).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list, Lead multi-select, 5 Home list. QA scripts: `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details` (all pass).
+- Last updated: 2026-12-22. Current step: **6 (Sign in).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list, Lead multi-select, 5 Home list, 5b Home work items (244424:21604) + ☰ navigation panel + All Reviews. QA scripts: `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details`, `flow-home` (all pass).
 
 ## 1. Inventory
 
@@ -92,6 +92,10 @@ their screens.
    Lead list. **Task list → Task Execution** placeholder.
 5. Home: a simple list of reviews (drafts → builder, published → details) + "New review". It's a
    stand-in and will change.
+   5b. Home = work items (review and comment tasks) from every review you're in, per 244424:21604:
+   Saved Facet, Filters, Sort by, Date sort, Save As, Reset, Show more. The old list moved to
+   **All Reviews** (`/reviews`), opened from the ☰ panel, with "New review" in the panel and the
+   page header.
 6. Flow: **Sign in**: default, loading, wrong-credentials error (demo `admin` / `sidekick`),
    Forgot username/password → "For Login Assistance" dialog. Route guard and sign-out.
 7. Later (when you send screens): Primary Navigation, Notifications, All Reviews, the Task
@@ -181,15 +185,17 @@ Not designed (built from existing patterns, flagged in the UI code comments):
 - Publish confirmation, publish validation errors, success toast.
 - Lens / Digital Review Package / Task List builder screens, the task list and Task Execution
   (gray labeled placeholders).
-- Home list.
+- All Reviews page (the old Home list) and the ☰ navigation panel (New review, Home, All Reviews).
 
 Deviations:
-- Step 5 (Home, not designed): Drafts and Published groups of card rows (name, ID, modified time, lead avatars, Draft or review-state tag), empty state with New review, loading skeleton. Temporary until Home (3049:196282) is in scope.
+- All Reviews (not designed, was the step-5 Home): Drafts and Published groups of card rows (name, ID, modified time, lead avatars, Draft or review-state tag), empty state with New review, loading skeleton.
+- ☰ navigation panel (not designed): a native modal `<dialog>` sliding from the left; closes on Escape, backdrop, Close or navigation, and returns focus to ☰. Replace when Primary Navigation is in scope.
+- Home (244424:21604): saved facets and the current view persist in localStorage; "Go to Conversation" opens a placeholder.
 - Lead is a multi-select (decided 2026-12-22): reviews store `leadIds`; the builder uses the library checkbox list; the published page lists every lead like Figma. Data version 2 re-seeds old demo data automatically.
 - Date chips read "Locks / Closes <date>" for future dates and "Locked / Closed <date>" once passed (Figma always says Locked/Closed).
 - State select offers Accepting Comments (Figma "In Progress" icon), Locked and Closed; the last two use Fluent icons until Review States (8408:573) is in scope. Changing it shows a toast.
 - ⋮ menu (not designed): Copy link, Move back to draft.
-- The top-bar menu button goes Home and the notifications pill shows a "coming later" toast until Primary Navigation and Notifications are in scope.
+- The notifications pill shows a "coming later" toast until Primary Navigation and Notifications are in scope.
 - Lens and Digital Review Package cards open placeholders; the task list (not designed) is card rows with assignee + status tag, and each task opens the Task Execution placeholder.
 - Below 1024px the cards move under the sections (single column, DOM order kept for keyboard users).
 - Step 3 (Review Details): autosave with a "Saving… / Draft saved" note next to Publish; inline validation (required fields, name ≤ 120 chars, locking date today or later, closing on/after locking); Publish shows a warning toast and focuses the first invalid field, then a confirm dialog, loading button, success toast, and opens the published page. None of this is in Figma.

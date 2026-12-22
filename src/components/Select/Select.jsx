@@ -4,7 +4,8 @@
 // Comments") in the published header (size 'sm').
 // Props: id, labelId (from Field) or aria-label, options [{ value, label, icon? }], value,
 // onChange(value | value[]), onBlur(), multiple (value is an array; menu stays open), placeholder, leadingIcon, heading (menu group label),
-// invalid, disabled, size 'md' | 'sm', aria-describedby, className, triggerRef (callback
+// invalid, disabled, size 'md' | 'sm' | 'compact' (Home toolbar), triggerLabel (node shown
+// in the trigger instead of the value, e.g. "Filters ③"), aria-describedby, className, triggerRef (callback
 // ref to the trigger button, e.g. to focus it on a failed submit).
 import { useEffect, useId, useRef, useState } from 'react';
 import Icon from '../Icon/Icon.jsx';
@@ -27,6 +28,7 @@ export default function Select({
   className = '',
   triggerRef: externalRef,
   multiple = false,
+  triggerLabel,
   'aria-label': ariaLabel,
   'aria-describedby': describedBy,
 }) {
@@ -160,8 +162,11 @@ export default function Select({
             className="control__icon select__lead"
           />
         )}
-        <span id={valueId} className={display ? 'select__value' : 'select__placeholder'}>
-          {display || placeholder}
+        <span
+          id={valueId}
+          className={display || triggerLabel ? 'select__value' : 'select__placeholder'}
+        >
+          {triggerLabel || display || placeholder}
         </span>
         <Icon name="chevron-down" size={16} className="control__icon select__chevron" />
       </button>

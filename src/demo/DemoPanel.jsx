@@ -49,6 +49,7 @@ export default function DemoPanel() {
         </p>
         <nav aria-label="Demo shortcuts" className="demo-panel__links">
           <Link to="/">Home</Link>
+          <Link to="/reviews">All Reviews</Link>
           <Link to="/signin">Sign in</Link>
           <Link to="/design-system">Design system</Link>
         </nav>

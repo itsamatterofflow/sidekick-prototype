@@ -156,19 +156,19 @@ await page.goto(base + '/reviews/rev-83/builder/lens');
 await page.waitForURL('**/reviews/rev-83');
 step('published review: builder routes redirect to details');
 
-await page.goto(base + '/');
-await page.getByText('Thermal Control System CDR').waitFor();
+await page.goto(base + '/reviews');
+await page.getByRole('heading', { level: 2, name: /Published/ }).waitFor();
 assert(
   (await page
     .getByRole('region', { name: /Published/ })
     .getByRole('link', { name: /Thermal Control System CDR/ })
-    .count()) === 1,
-  'home not updated',
+    .count()) === 1 && (await page.getByRole('region', { name: /Drafts/ }).count()) === 0,
+  'still listed as a draft',
 );
-step('home lists it as Published');
+step('home: no longer a draft (no tasks yet, so no work items)');
 
 // New review: empty form like the Figma frame; screenshot for comparison.
-await page.getByRole('link', { name: 'New review' }).click();
+await page.goto(base + '/reviews/new');
 await page.waitForURL('**/reviews/rev-84/builder');
 await name.waitFor();
 assert((await name.inputValue()) === '', 'new review not empty');
