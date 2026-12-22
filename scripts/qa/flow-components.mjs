@@ -21,34 +21,52 @@ await page.goto(base + '/design-system');
 await page.getByRole('heading', { name: 'Sidekick design system' }).waitFor();
 step('catalog renders');
 
-// Select: keyboard open, move, choose; label + value form the name.
+// Multi-select (Lead): keyboard toggles keep the menu open; Escape closes, focus returns.
 const lead = page.getByRole('button', { name: /^Lead/ });
 await lead.focus();
 await page.keyboard.press('ArrowDown');
-await page.getByRole('listbox').waitFor();
+const list = page.getByRole('listbox');
+await list.waitFor();
+await expect((await list.getAttribute('aria-multiselectable')) === 'true', 'not multiselectable');
 await expect(
-  page.getByRole('listbox').evaluate((el) => el === document.activeElement),
+  list.evaluate((el) => el === document.activeElement),
   'listbox not focused',
 );
 await page.keyboard.press('ArrowDown');
 await page.keyboard.press('Enter');
-await expect((await lead.textContent()).includes('John Smith'), 'select value not John Smith');
+await page.keyboard.type('k');
+await page.keyboard.press(' ');
+await expect(await list.isVisible(), 'menu closed after a toggle');
+await page.keyboard.press('Escape');
+await expect((await list.count()) === 0, 'Escape did not close');
+await expect((await lead.textContent()).includes('John Smith, Keiko Tanaka'), 'multi value wrong');
 await expect(
   lead.evaluate((el) => el === document.activeElement),
-  'focus not returned to trigger',
+  'focus not returned',
 );
-step('select: ArrowDown opens, Enter picks John Smith, focus returns');
 await lead.click();
-await page.keyboard.type('k');
-await page.keyboard.press('Enter');
-await expect((await lead.textContent()).includes('Keiko Tanaka'), 'typeahead failed');
-await lead.click();
-await page.keyboard.press('Escape');
-await expect((await page.getByRole('listbox').count()) === 0, 'Escape did not close');
-await lead.click();
+await page.getByRole('option', { name: 'John Smith' }).click();
 await page.getByRole('option', { name: 'Daisy Phillips' }).click();
-await expect((await lead.textContent()).includes('Daisy Phillips'), 'mouse pick failed');
-step('select: typeahead, Escape, mouse pick');
+await page.mouse.click(5, 5);
+await expect((await list.count()) === 0, 'outside click did not close');
+await expect(
+  (await lead.textContent()).includes('Keiko Tanaka, Daisy Phillips'),
+  'mouse toggles wrong',
+);
+step('multi-select: keyboard + mouse toggles, stays open, Escape/outside closes, focus returns');
+
+// Single select (compact review status): Enter picks and closes; typeahead; Escape.
+const status = page.getByRole('button', { name: /^Review status/ });
+await status.click();
+await page.keyboard.press('ArrowDown');
+await page.keyboard.press('Enter');
+await expect((await status.textContent()).includes('Locked'), 'single pick failed');
+await expect((await page.getByRole('listbox').count()) === 0, 'single select stayed open');
+await status.click();
+await page.keyboard.type('c');
+await page.keyboard.press('Enter');
+await expect((await status.textContent()).includes('Closed'), 'typeahead failed');
+step('single select: Enter picks and closes, typeahead');
 
 // Menu
 await page.locator('[aria-haspopup="menu"]').click();

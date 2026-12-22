@@ -3,7 +3,7 @@
 import { buildSeed, SEED_STATES } from '../seed/index.js';
 
 const PREFIX = 'sidekick:';
-const DATA_VERSION = 1; // bump when the data shape changes; old data is re-seeded
+const DATA_VERSION = 2; // 2: leadId → leadIds (several leads) // bump when the data shape changes; old data is re-seeded
 
 export const KEYS = { data: 'data', session: 'session', theme: 'theme' };
 
@@ -75,7 +75,7 @@ export const reviews = {
       type: 'Static Review',
       status: 'draft',
       name: '',
-      leadId: '',
+      leadIds: [],
       lockingDate: '',
       closingDate: '',
       purpose: '',

@@ -80,7 +80,7 @@ function Row({ label, children }) {
 
 export default function DesignSystem() {
   const toast = useToast();
-  const [lead, setLead] = useState('');
+  const [lead, setLead] = useState([]);
   const [state, setState] = useState('Accepting Comments');
   const [date, setDate] = useState('');
   const [dialog, setDialog] = useState(false);
@@ -178,6 +178,7 @@ export default function DesignSystem() {
               {(p) => (
                 <Select
                   {...p}
+                  multiple
                   options={LEADS}
                   value={lead}
                   onChange={setLead}

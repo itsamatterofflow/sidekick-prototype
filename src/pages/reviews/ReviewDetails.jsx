@@ -73,7 +73,7 @@ export default function ReviewDetails() {
     );
   }
 
-  const lead = personById(review.leadId);
+  const leads = (review.leadIds || []).map(personById).filter(Boolean);
 
   const changeState = async (value) => {
     if (value === review.reviewState) return;
@@ -163,10 +163,15 @@ export default function ReviewDetails() {
             <LinkCard icon="tasks" label="Tasks" to={`/reviews/${id}/tasks`} />
             <LinkCard icon="workflow" label="Workflow" disabled />
           </nav>
-          {lead && (
+          {leads.length > 0 && (
             <p className="rd__lead">
               <span className="rd__lead-label">Lead:</span>
-              <Avatar person={lead} size="sm" showName />
+              {leads.map((p, i) => (
+                <span key={p.id} className="rd__lead-person">
+                  <Avatar person={p} size="sm" showName />
+                  {i < leads.length - 1 && ','}
+                </span>
+              ))}
             </p>
           )}
         </div>

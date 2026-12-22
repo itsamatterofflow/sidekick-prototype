@@ -2,7 +2,7 @@
 // error pattern from the Login error state). Pure functions so they can be unit-tested.
 
 export const REVIEW_NAME_MAX = 120;
-export const REQUIRED_FIELDS = ['name', 'leadId', 'lockingDate', 'closingDate'];
+export const REQUIRED_FIELDS = ['name', 'leadIds', 'lockingDate', 'closingDate'];
 
 /**
  * @param {object} v review values
@@ -16,7 +16,7 @@ export function validateReview(v, today) {
   else if (name.length > REVIEW_NAME_MAX)
     e.name = `Use ${REVIEW_NAME_MAX} characters or fewer (${name.length} now).`;
 
-  if (!v.leadId) e.leadId = 'Choose a lead for this review.';
+  if (!v.leadIds?.length) e.leadIds = 'Choose at least one lead.';
 
   if (!v.lockingDate) e.lockingDate = 'Choose a locking date.';
   else if (v.lockingDate < today) e.lockingDate = 'Choose today or a later date.';

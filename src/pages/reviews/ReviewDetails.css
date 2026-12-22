@@ -37,6 +37,11 @@
   font-size: var(--text-body-md);
 }
 
+.rd__lead-person {
+  display: inline-flex;
+  align-items: center;
+}
+
 .rd__lead-label {
   color: var(--on-surface-variant);
 }

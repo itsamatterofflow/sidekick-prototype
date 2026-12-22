@@ -22,14 +22,15 @@ import { REQUIRED_FIELDS, REVIEW_NAME_MAX, validateReview } from '../../utils/va
 
 const EDITABLE = [
   'name',
-  'leadId',
+  'leadIds',
   'lockingDate',
   'closingDate',
   'purpose',
   'description',
   'guidance',
 ];
-const pick = (r) => Object.fromEntries(EDITABLE.map((k) => [k, r[k] || '']));
+const pick = (r) =>
+  Object.fromEntries(EDITABLE.map((k) => [k, r[k] ?? (k === 'leadIds' ? [] : '')]));
 const SAVE_DELAY = 600;
 
 export default function ReviewDetailsForm({ review: initial }) {
@@ -185,19 +186,20 @@ export default function ReviewDetailsForm({ review: initial }) {
           </div>
 
           <div className="rb-row rb-row--three">
-            <Field label="Lead" required error={shown('leadId')}>
+            <Field label="Lead" required error={shown('leadIds')}>
               {(p) => (
                 <Select
                   {...p}
                   options={leadOptions}
-                  value={values.leadId}
-                  onChange={set('leadId')}
-                  onBlur={touch('leadId')}
+                  multiple
+                  value={values.leadIds}
+                  onChange={set('leadIds')}
+                  onBlur={touch('leadIds')}
                   leadingIcon="person"
                   placeholder="Team Member"
                   heading="Team"
-                  invalid={!!shown('leadId')}
-                  triggerRef={(el) => (refs.current.leadId = el)}
+                  invalid={!!shown('leadIds')}
+                  triggerRef={(el) => (refs.current.leadIds = el)}
                 />
               )}
             </Field>

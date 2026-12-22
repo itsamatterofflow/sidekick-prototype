@@ -50,7 +50,7 @@ assert(
   'focus not on Locking Date',
 );
 assert(
-  (await page.getByText('Choose a lead for this review.').count()) === 0,
+  (await page.getByText('Choose at least one lead.').count()) === 0,
   'lead (seeded) should be valid',
 );
 assert(
@@ -67,14 +67,26 @@ await name.fill('Thermal Control System CDR');
 await page.getByText('Enter a review name.').waitFor({ state: 'detached' });
 step('name: error on blur, clears when fixed');
 
-// Lead via keyboard.
+// Lead (multi-select): add Keiko by keyboard; clearing all shows an error on blur.
 const lead = page.getByRole('button', { name: /^Lead/ });
 await lead.focus();
 await page.keyboard.press('ArrowDown');
 await page.keyboard.type('k');
 await page.keyboard.press('Enter');
-assert((await lead.textContent()).includes('Keiko Tanaka'), 'lead not set');
-step('lead changed with keyboard (typeahead)');
+await page.keyboard.press('Escape');
+assert((await lead.textContent()).includes('Maria Vargas, Keiko Tanaka'), 'leads not set');
+await lead.click();
+await page.getByRole('option', { name: 'Maria Vargas' }).click();
+await page.getByRole('option', { name: 'Keiko Tanaka' }).click();
+await page.keyboard.press('Escape');
+await page.keyboard.press('Tab');
+await page.getByText('Choose at least one lead.').waitFor();
+await lead.click();
+await page.getByRole('option', { name: 'Maria Vargas' }).click();
+await page.getByRole('option', { name: 'Keiko Tanaka' }).click();
+await page.keyboard.press('Escape');
+await page.getByText('Choose at least one lead.').waitFor({ state: 'detached' });
+step('leads: multi-select by keyboard and mouse; none selected → error on blur');
 
 // Dates: closing before locking → error; fix.
 await page.getByLabel('Locking Date').fill(ymd(10));
@@ -101,8 +113,10 @@ assert(
   'purpose not saved',
 );
 assert(
-  (await page.getByRole('button', { name: /^Lead/ }).textContent()).includes('Keiko Tanaka'),
-  'lead not saved',
+  (await page.getByRole('button', { name: /^Lead/ }).textContent()).includes(
+    'Maria Vargas, Keiko Tanaka',
+  ),
+  'leads not saved',
 );
 await page.getByLabel('Guidance').fill('One comment per issue.');
 await page.getByRole('link', { name: /Digital Review Package/ }).click();

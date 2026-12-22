@@ -19,7 +19,7 @@ export function build(now) {
         status: 'published',
         reviewState: 'Accepting Comments',
         name: 'Lunar Lander Avionics PDR',
-        leadId: 'john',
+        leadIds: ['john', 'maria', 'keiko', 'daisy'],
         lockingDate: ymd(new Date(t + 10 * day)),
         closingDate: ymd(new Date(t + 17 * day)),
         purpose:
@@ -59,7 +59,7 @@ export function build(now) {
         type: 'Static Review',
         status: 'draft',
         name: 'Thermal Control System CDR',
-        leadId: 'maria',
+        leadIds: ['maria'],
         lockingDate: '',
         closingDate: '',
         purpose: '',

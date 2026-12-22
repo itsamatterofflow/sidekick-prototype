@@ -1,8 +1,9 @@
-// Library: Dropdowns (224:1009) + Dropdown Menus. Single-select listbox.
+// Library: Dropdowns (224:1009) + Dropdown Menus. Single- or multi-select listbox
+// (multi uses the library's "Leading Elements on List items" checkbox rows).
 // Figma: "Lead" (leading person icon) in Review Details; status select ("Accepting
 // Comments") in the published header (size 'sm').
 // Props: id, labelId (from Field) or aria-label, options [{ value, label, icon? }], value,
-// onChange(value), onBlur(), placeholder, leadingIcon, heading (menu group label),
+// onChange(value | value[]), onBlur(), multiple (value is an array; menu stays open), placeholder, leadingIcon, heading (menu group label),
 // invalid, disabled, size 'md' | 'sm', aria-describedby, className, triggerRef (callback
 // ref to the trigger button, e.g. to focus it on a failed submit).
 import { useEffect, useId, useRef, useState } from 'react';
@@ -25,6 +26,7 @@ export default function Select({
   size = 'md',
   className = '',
   triggerRef: externalRef,
+  multiple = false,
   'aria-label': ariaLabel,
   'aria-describedby': describedBy,
 }) {
@@ -39,8 +41,16 @@ export default function Select({
   const listRef = useRef(null);
   const typed = useRef({ text: '', at: 0 });
 
-  const selectedIndex = options.findIndex((o) => o.value === value);
-  const selected = options[selectedIndex];
+  const values = multiple ? (Array.isArray(value) ? value : []) : [value];
+  const isSelected = (v) => values.includes(v);
+  const selectedIndex = options.findIndex((o) => isSelected(o.value));
+  const selected = multiple ? null : options[selectedIndex];
+  const display = multiple
+    ? options
+        .filter((o) => isSelected(o.value))
+        .map((o) => o.label)
+        .join(', ')
+    : selected?.label;
 
   const openList = (index = selectedIndex >= 0 ? selectedIndex : 0) => {
     setActive(index);
@@ -52,7 +62,15 @@ export default function Select({
   };
   const choose = (index) => {
     const opt = options[index];
-    if (opt) onChange?.(opt.value);
+    if (!opt) return;
+    if (multiple) {
+      const next = isSelected(opt.value)
+        ? values.filter((v) => v !== opt.value)
+        : options.map((o) => o.value).filter((v) => v === opt.value || isSelected(v));
+      onChange?.(next);
+      return; // stay open so several can be picked
+    }
+    onChange?.(opt.value);
     close();
   };
 
@@ -128,7 +146,7 @@ export default function Select({
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         aria-labelledby={labelId ? `${labelId} ${valueId}` : undefined}
-        aria-label={ariaLabel ? `${ariaLabel}: ${selected?.label || placeholder}` : undefined}
+        aria-label={ariaLabel ? `${ariaLabel}: ${display || placeholder}` : undefined}
         aria-describedby={describedBy}
         disabled={disabled}
         onClick={() => (open ? close() : openList())}
@@ -142,8 +160,8 @@ export default function Select({
             className="control__icon select__lead"
           />
         )}
-        <span id={valueId} className={selected ? 'select__value' : 'select__placeholder'}>
-          {selected?.label || placeholder}
+        <span id={valueId} className={display ? 'select__value' : 'select__placeholder'}>
+          {display || placeholder}
         </span>
         <Icon name="chevron-down" size={16} className="control__icon select__chevron" />
       </button>
@@ -156,6 +174,7 @@ export default function Select({
           className="select__menu"
           aria-labelledby={labelId}
           aria-label={labelId ? undefined : ariaLabel}
+          aria-multiselectable={multiple || undefined}
           aria-activedescendant={`${baseId}-opt-${active}`}
           onKeyDown={onListKey}
         >
@@ -169,7 +188,7 @@ export default function Select({
               key={o.value}
               id={`${baseId}-opt-${i}`}
               role="option"
-              aria-selected={o.value === value}
+              aria-selected={isSelected(o.value)}
               className={`select__option ${i === active ? 'select__option--active' : ''}`}
               onMouseMove={() => setActive(i)}
               onMouseDown={(e) => {
@@ -177,9 +196,19 @@ export default function Select({
                 choose(i);
               }}
             >
-              {o.icon && <Icon name={o.icon} size={16} className="control__icon" />}
+              {multiple ? (
+                <Icon
+                  name={isSelected(o.value) ? 'checkbox-on' : 'checkbox-off'}
+                  size={16}
+                  className={`select__box ${isSelected(o.value) ? 'select__box--on' : ''}`}
+                />
+              ) : (
+                o.icon && <Icon name={o.icon} size={16} className="control__icon" />
+              )}
               <span>{o.label}</span>
-              {o.value === value && <Icon name="check" size={16} className="select__check" />}
+              {!multiple && o.value === value && (
+                <Icon name="check" size={16} className="select__check" />
+              )}
             </li>
           ))}
         </ul>

@@ -90,3 +90,16 @@
   margin-left: auto;
   color: var(--primary);
 }
+
+.select__menu[aria-multiselectable='true'] .select__option {
+  padding-left: var(--space-xxs);
+}
+
+.select__box {
+  flex: none;
+  color: var(--on-surface-variant);
+}
+
+.select__box--on {
+  color: var(--primary);
+}

@@ -184,7 +184,7 @@ Not designed (built from existing patterns, flagged in the UI code comments):
 - Home list.
 
 Deviations:
-- Step 4 (published Review Details): the lead line shows the review's one Lead; Figma lists four people under "Lead:" (open question: several leads, or the review team?).
+- Lead is a multi-select (decided 2026-12-22): reviews store `leadIds`; the builder uses the library checkbox list; the published page lists every lead like Figma. Data version 2 re-seeds old demo data automatically.
 - Date chips read "Locks / Closes <date>" for future dates and "Locked / Closed <date>" once passed (Figma always says Locked/Closed).
 - State select offers Accepting Comments (Figma "In Progress" icon), Locked and Closed; the last two use Fluent icons until Review States (8408:573) is in scope. Changing it shows a toast.
 - ⋮ menu (not designed): Copy link, Move back to draft.

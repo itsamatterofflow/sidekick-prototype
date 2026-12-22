@@ -51,12 +51,17 @@ await page.getByText('Flight computer redundancy and failover').waitFor();
 step('Purpose / Description / Guidance render paragraphs + numbered list; collapse and expand');
 
 assert(await page.getByText('Lead:').isVisible(), 'lead label missing');
-assert((await page.locator('.rd__lead').textContent()).includes('John Smith'), 'lead missing');
+assert(
+  /John Smith,.*Maria Vargas,.*Keiko Tanaka,.*Daisy Phillips/.test(
+    await page.locator('.rd__lead').textContent(),
+  ),
+  'leads missing',
+);
 assert(
   (await page.locator('.link-card--disabled').getAttribute('aria-disabled')) === 'true',
   'workflow not disabled',
 );
-step('lead shown; Workflow card disabled');
+step('four leads listed like Figma; Workflow card disabled');
 
 // State change persists.
 await stateSelect.click();
