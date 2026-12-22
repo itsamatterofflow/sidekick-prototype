@@ -3,3 +3,7 @@ node_modules/
 .env
 .env.*
 dist/
+.fig-cache/
+.figma-cache/
+*.fig
+*.jam

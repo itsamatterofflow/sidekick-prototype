@@ -1,0 +1,25 @@
+{
+  "name": "sidekick-prototype",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itsamatterofflow/sidekick-prototype.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/itsamatterofflow/sidekick-prototype/issues"
+  },
+  "homepage": "https://github.com/itsamatterofflow/sidekick-prototype#readme",
+  "devDependencies": {
+    "fzstd": "^0.1.1",
+    "kiwi-schema": "^0.5.0"
+  }
+}
