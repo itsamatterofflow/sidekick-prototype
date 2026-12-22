@@ -100,7 +100,7 @@ step('Tasks card → 5 tasks with status → Task Execution placeholder → back
 // Header buttons and menu.
 await page.getByRole('button', { name: /Notifications, 2 unread/ }).click();
 await page.getByText('Notifications are coming later').waitFor();
-await page.locator('[aria-haspopup="menu"]').click();
+await page.getByRole('button', { name: 'More actions' }).click();
 await page.getByRole('menuitem', { name: 'Copy link' }).click();
 await page.getByText('Link copied').waitFor();
 step('notifications toast; ⋮ → Copy link');
@@ -108,7 +108,7 @@ step('notifications toast; ⋮ → Copy link');
 await page.screenshot({ path: path.join(out, 'details-1416.png') });
 
 // Move back to draft → builder → publish again.
-await page.locator('[aria-haspopup="menu"]').click();
+await page.getByRole('button', { name: 'More actions' }).click();
 await page.getByRole('menuitem', { name: 'Move back to draft' }).click();
 await page.waitForURL('**/reviews/rev-82/builder');
 const name = page.getByRole('textbox', { name: /Review Name/ });

@@ -12,7 +12,7 @@
   library: page list, session, buttons metadata, 2 variable defs) + 4 failed (2 on the old file
   key, 2 variable-defs calls on page nodes). Cache: `.figma-cache/`, references:
   `design-reference/`.
-- Last updated: 2026-12-22. Current step: **6 (Sign in).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list, Lead multi-select, 5 Home list, 5b Home work items (244424:21604) + ☰ navigation panel + All Reviews. QA scripts: `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details`, `flow-home` (all pass).
+- Last updated: 2026-12-22. Current step: **8 (QA pass).** Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list, Lead multi-select, 5 Home list, 5b Home work items (244424:21604) + ☰ navigation panel + All Reviews, 6 Sign in + route guard + sign-out. QA scripts: `flow-signin`, `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details`, `flow-home` (all pass).
 
 ## 1. Inventory
 
@@ -188,6 +188,7 @@ Not designed (built from existing patterns, flagged in the UI code comments):
 - All Reviews page (the old Home list) and the ☰ navigation panel (New review, Home, All Reviews).
 
 Deviations:
+- Step 6 (Sign in): empty fields show "Enter your username." / "Enter your password." (not in Figma). On wrong credentials "Forgot password?" stays under the error (Figma hides it) so help is still reachable. Title uses heading/md 18px (Figma ~20px); page background uses `--surface-variant`. Every page except Login and /design-system needs a session; after sign-in you return to the page you asked for. The header avatar opens an account menu with Sign out (not in Figma). The Demo panel shows the demo login and a Sign out link; Reset demo keeps you signed in. No-license screen and Session Recovery: later.
 - All Reviews (not designed, was the step-5 Home): Drafts and Published groups of card rows (name, ID, modified time, lead avatars, Draft or review-state tag), empty state with New review, loading skeleton.
 - ☰ navigation panel (not designed): a native modal `<dialog>` sliding from the left; closes on Escape, backdrop, Close or navigation, and returns focus to ☰. Replace when Primary Navigation is in scope.
 - Home (244424:21604): saved facets and the current view persist in localStorage; "Go to Conversation" opens a placeholder.

@@ -69,7 +69,7 @@ await expect((await status.textContent()).includes('Closed'), 'typeahead failed'
 step('single select: Enter picks and closes, typeahead');
 
 // Menu
-await page.locator('[aria-haspopup="menu"]').click();
+await page.getByRole('button', { name: 'More actions', expanded: false }).click();
 await page.getByRole('menu').waitFor();
 await page.keyboard.press('ArrowDown');
 await page.keyboard.press('Enter');

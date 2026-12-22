@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router';
 import { MotionConfig } from 'motion/react';
 import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary.jsx';
 import DemoPanel from './demo/DemoPanel.jsx';
+import RequireAuth from './auth/RequireAuth.jsx';
 import ToastProvider from './components/Toast/ToastProvider.jsx';
 
 const Home = lazy(() => import('./pages/home/Home.jsx'));
@@ -26,18 +27,20 @@ export default function App() {
         <ErrorBoundary>
           <Suspense fallback={<div className="route-loading" aria-busy="true" />}>
             <Routes>
-              <Route path="/" element={<Home />} />
               <Route path="/signin" element={<SignIn />} />
-              <Route path="/reviews" element={<AllReviews />} />
-              <Route path="/reviews/new" element={<NewReview />} />
-              <Route path="/reviews/:id/builder" element={<ReviewBuilder />} />
-              <Route path="/reviews/:id/builder/:section" element={<BuilderPlaceholder />} />
-              <Route path="/reviews/:id" element={<ReviewDetails />} />
-              <Route path="/reviews/:id/tasks" element={<TaskList />} />
-              <Route path="/reviews/:id/tasks/:taskId" element={<TaskExecution />} />
-              <Route path="/reviews/:id/:section" element={<ReviewSectionPlaceholder />} />
-              <Route path="/conversations/:id/:taskId" element={<Conversation />} />
               <Route path="/design-system" element={<DesignSystem />} />
+              <Route element={<RequireAuth />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/reviews" element={<AllReviews />} />
+                <Route path="/reviews/new" element={<NewReview />} />
+                <Route path="/reviews/:id/builder" element={<ReviewBuilder />} />
+                <Route path="/reviews/:id/builder/:section" element={<BuilderPlaceholder />} />
+                <Route path="/reviews/:id" element={<ReviewDetails />} />
+                <Route path="/reviews/:id/tasks" element={<TaskList />} />
+                <Route path="/reviews/:id/tasks/:taskId" element={<TaskExecution />} />
+                <Route path="/reviews/:id/:section" element={<ReviewSectionPlaceholder />} />
+                <Route path="/conversations/:id/:taskId" element={<Conversation />} />
+              </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

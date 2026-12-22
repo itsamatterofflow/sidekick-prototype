@@ -58,3 +58,13 @@
 .demo-panel__links a {
   color: var(--on-inverse-surface);
 }
+
+.demo-panel__link-button {
+  padding: 0;
+  font: inherit;
+  color: var(--on-inverse-surface);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

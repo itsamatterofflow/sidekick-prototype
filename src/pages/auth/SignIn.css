@@ -1,0 +1,55 @@
+.signin {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--space-xl);
+  background: var(--surface-variant);
+}
+
+.signin__card {
+  display: grid;
+  gap: var(--space-xl);
+  width: min(400px, 100%);
+  padding: var(--space-xxl);
+  background: var(--surface);
+}
+
+.signin__logo {
+  justify-self: center;
+  height: 20px;
+}
+
+.signin__title {
+  margin: 0;
+  font-size: var(--text-heading-md);
+  font-weight: 700;
+  line-height: var(--leading-none);
+  color: var(--on-surface);
+  text-align: center;
+}
+
+.signin__group {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.signin__link {
+  justify-self: start;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-body-md);
+  color: var(--on-surface-variant);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.signin__link:hover {
+  color: var(--on-surface);
+  text-decoration: underline;
+}
+
+.signin__submit {
+  width: 100%;
+  min-height: 46px;
+}

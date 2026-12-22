@@ -1,12 +1,13 @@
 // Library: Dropdown Menus (224:1009). Action menu behind a button, e.g. the ⋮ overflow in
 // the published header. Props: label (accessible name of the trigger), icon ('more'),
-// items [{ label, onSelect, disabled }], align 'end' | 'start'.
+// items [{ label, onSelect, disabled }], align 'end' | 'start', trigger (node: custom
+// trigger content, e.g. the header Avatar, shown in a plain button instead of the icon).
 import { useEffect, useId, useRef, useState } from 'react';
 import Button from '../Button/Button.jsx';
 import '../Select/Select.css';
 import './Menu.css';
 
-export default function Menu({ label, icon = 'more', items, align = 'end' }) {
+export default function Menu({ label, icon = 'more', items, align = 'end', trigger }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const wrapRef = useRef(null);
@@ -20,6 +21,14 @@ export default function Menu({ label, icon = 'more', items, align = 'end' }) {
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
   }, [open]);
+
+  const triggerProps = {
+    'aria-label': label,
+    'aria-haspopup': 'menu',
+    'aria-expanded': open,
+    'aria-controls': open ? menuId : undefined,
+    onClick: () => setOpen((o) => !o),
+  };
 
   const close = () => {
     setOpen(false);
@@ -41,16 +50,13 @@ export default function Menu({ label, icon = 'more', items, align = 'end' }) {
 
   return (
     <div className="menu" ref={wrapRef}>
-      <Button
-        ref={triggerRef}
-        variant="subtle"
-        icon={icon}
-        aria-label={label}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-controls={open ? menuId : undefined}
-        onClick={() => setOpen((o) => !o)}
-      />
+      {trigger ? (
+        <button type="button" ref={triggerRef} className="menu__trigger" {...triggerProps}>
+          {trigger}
+        </button>
+      ) : (
+        <Button ref={triggerRef} variant="subtle" icon={icon} {...triggerProps} />
+      )}
       {open && (
         <ul
           id={menuId}

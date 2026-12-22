@@ -1,5 +1,5 @@
 // Not in Figma: floating, collapsible "Demo" panel for switching seeded states during a demo.
-// Props: none.
+// Props: none. Reset demo clears saved views and data but keeps you signed in.
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import * as storage from '../utils/storage.js';
@@ -17,7 +17,9 @@ export default function DemoPanel() {
     navigate('/');
   };
   const reset = () => {
+    const signedIn = Boolean(storage.session.get());
     storage.reset();
+    if (signedIn) storage.session.start();
     setState('default');
     navigate('/');
   };
@@ -50,7 +52,20 @@ export default function DemoPanel() {
         <nav aria-label="Demo shortcuts" className="demo-panel__links">
           <Link to="/">Home</Link>
           <Link to="/reviews">All Reviews</Link>
-          <Link to="/signin">Sign in</Link>
+          {storage.session.get() ? (
+            <button
+              type="button"
+              className="demo-panel__link-button"
+              onClick={() => {
+                storage.session.signOut();
+                navigate('/signin');
+              }}
+            >
+              Sign out
+            </button>
+          ) : (
+            <Link to="/signin">Sign in</Link>
+          )}
           <Link to="/design-system">Design system</Link>
         </nav>
       </div>

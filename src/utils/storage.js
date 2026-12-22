@@ -147,6 +147,10 @@ export const session = {
     write(KEYS.session, s);
     return { ok: true, session: s };
   },
+  // Dev/QA only: start a session without the form or the delay.
+  start() {
+    write(KEYS.session, { userId: data().currentUserId, signedInAt: new Date().toISOString() });
+  },
   signOut() {
     localStorage.removeItem(PREFIX + KEYS.session);
     window.dispatchEvent(new CustomEvent('sidekick:storage', { detail: { key: KEYS.session } }));

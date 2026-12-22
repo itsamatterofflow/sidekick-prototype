@@ -3,8 +3,11 @@
 // menu + page title + notifications). Primary Navigation (4934:62187) will replace this later.
 // Props: variant 'builder' | 'app', title, user (person), notifications (number),
 // onMenu(), onNotifications(), logo (node), children (toolbar shown instead of the title,
-// e.g. Home's facet / filter / sort controls in 244424:21604).
-import { Link } from 'react-router';
+// e.g. Home's facet / filter / sort controls in 244424:21604). The avatar opens an account
+// menu with Sign out (not in Figma).
+import { Link, useNavigate } from 'react-router';
+import Menu from '../Menu/Menu.jsx';
+import { session } from '../../utils/storage.js';
 import Avatar from '../Avatar/Avatar.jsx';
 import Button from '../Button/Button.jsx';
 import Icon from '../Icon/Icon.jsx';
@@ -20,6 +23,11 @@ export default function AppHeader({
   logo,
   children,
 }) {
+  const navigate = useNavigate();
+  const signOut = () => {
+    session.signOut();
+    navigate('/signin', { replace: true });
+  };
   const mark = logo || <span className="app-header__logo-placeholder">logo</span>;
   return (
     <header className={`app-header app-header--${variant}`}>
@@ -60,7 +68,13 @@ export default function AppHeader({
             <span aria-hidden="true">{notifications}</span>
           </button>
         )}
-        <Avatar person={user} />
+        {user && (
+          <Menu
+            label={`Account: ${user.name}`}
+            trigger={<Avatar person={user} />}
+            items={[{ label: 'Sign out', onSelect: signOut }]}
+          />
+        )}
       </div>
     </header>
   );

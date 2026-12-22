@@ -37,3 +37,16 @@
   cursor: not-allowed;
   background: transparent;
 }
+
+.menu__trigger {
+  display: inline-flex;
+  padding: var(--space-xxxs);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.menu__trigger:hover {
+  background: var(--surface-variant);
+}
