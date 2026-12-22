@@ -1,0 +1,39 @@
+.menu {
+  position: relative;
+}
+
+.menu__list {
+  min-width: 180px;
+}
+
+.menu__list--end {
+  right: 0;
+  left: auto;
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 var(--space-xxs);
+  font-size: var(--text-body-lg);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.menu__item:hover,
+.menu__item:focus-visible {
+  background: var(--primary-variant);
+  outline: none;
+}
+
+.menu__item:disabled {
+  color: var(--on-surface-container);
+  cursor: not-allowed;
+  background: transparent;
+}

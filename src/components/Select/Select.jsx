@@ -1,0 +1,184 @@
+// Library: Dropdowns (224:1009) + Dropdown Menus. Single-select listbox.
+// Figma: "Lead" (leading person icon) in Review Details; status select ("Accepting
+// Comments") in the published header (size 'sm').
+// Props: id, labelId (from Field) or aria-label, options [{ value, label, icon? }], value,
+// onChange(value), onBlur(), placeholder, leadingIcon, heading (menu group label),
+// invalid, disabled, size 'md' | 'sm', aria-describedby, className.
+import { useEffect, useId, useRef, useState } from 'react';
+import Icon from '../Icon/Icon.jsx';
+import '../Field/Field.css';
+import './Select.css';
+
+export default function Select({
+  id,
+  labelId,
+  options,
+  value,
+  onChange,
+  onBlur,
+  placeholder = 'Choose item',
+  leadingIcon,
+  heading,
+  invalid,
+  disabled,
+  size = 'md',
+  className = '',
+  'aria-label': ariaLabel,
+  'aria-describedby': describedBy,
+}) {
+  const auto = useId();
+  const baseId = id || `s${auto}`;
+  const listId = `${baseId}-listbox`;
+  const valueId = `${baseId}-value`;
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const wrapRef = useRef(null);
+  const triggerRef = useRef(null);
+  const listRef = useRef(null);
+  const typed = useRef({ text: '', at: 0 });
+
+  const selectedIndex = options.findIndex((o) => o.value === value);
+  const selected = options[selectedIndex];
+
+  const openList = (index = selectedIndex >= 0 ? selectedIndex : 0) => {
+    setActive(index);
+    setOpen(true);
+  };
+  const close = (refocus = true) => {
+    setOpen(false);
+    if (refocus) triggerRef.current?.focus();
+  };
+  const choose = (index) => {
+    const opt = options[index];
+    if (opt) onChange?.(opt.value);
+    close();
+  };
+
+  useEffect(() => {
+    if (open) listRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => {
+      if (!wrapRef.current?.contains(e.target)) {
+        setOpen(false);
+        onBlur?.();
+      }
+    };
+    document.addEventListener('mousedown', onDown);
+    return () => document.removeEventListener('mousedown', onDown);
+  }, [open, onBlur]);
+
+  const onTriggerKey = (e) => {
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      openList();
+    }
+  };
+
+  const onListKey = (e) => {
+    const last = options.length - 1;
+    const moves = {
+      ArrowDown: Math.min(active + 1, last),
+      ArrowUp: Math.max(active - 1, 0),
+      Home: 0,
+      End: last,
+    };
+    if (e.key in moves) {
+      e.preventDefault();
+      setActive(moves[e.key]);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      choose(active);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    } else if (e.key === 'Tab') {
+      setOpen(false);
+      onBlur?.();
+    } else if (e.key.length === 1) {
+      const now = e.timeStamp;
+      typed.current.text = (now - typed.current.at > 600 ? '' : typed.current.text) + e.key;
+      typed.current.at = now;
+      const i = options.findIndex((o) =>
+        o.label.toLowerCase().startsWith(typed.current.text.toLowerCase()),
+      );
+      if (i >= 0) setActive(i);
+    }
+  };
+
+  const onTriggerBlur = (e) => {
+    if (!open && !wrapRef.current?.contains(e.relatedTarget)) onBlur?.();
+  };
+
+  return (
+    <div className={`select select--${size} ${className}`} ref={wrapRef}>
+      <button
+        ref={triggerRef}
+        id={baseId}
+        type="button"
+        className={`control select__trigger ${open ? 'select__trigger--open' : ''} ${invalid ? 'control--invalid' : ''} ${disabled ? 'control--disabled' : ''}`}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        aria-labelledby={labelId ? `${labelId} ${valueId}` : undefined}
+        aria-label={ariaLabel ? `${ariaLabel}: ${selected?.label || placeholder}` : undefined}
+        aria-describedby={describedBy}
+        disabled={disabled}
+        onClick={() => (open ? close() : openList())}
+        onKeyDown={onTriggerKey}
+        onBlur={onTriggerBlur}
+      >
+        {(selected?.icon || leadingIcon) && (
+          <Icon
+            name={selected?.icon || leadingIcon}
+            size={16}
+            className="control__icon select__lead"
+          />
+        )}
+        <span id={valueId} className={selected ? 'select__value' : 'select__placeholder'}>
+          {selected?.label || placeholder}
+        </span>
+        <Icon name="chevron-down" size={16} className="control__icon select__chevron" />
+      </button>
+      {open && (
+        <ul
+          ref={listRef}
+          id={listId}
+          role="listbox"
+          tabIndex={-1}
+          className="select__menu"
+          aria-labelledby={labelId}
+          aria-label={labelId ? undefined : ariaLabel}
+          aria-activedescendant={`${baseId}-opt-${active}`}
+          onKeyDown={onListKey}
+        >
+          {heading && (
+            <li role="presentation" className="select__heading">
+              {heading}
+            </li>
+          )}
+          {options.map((o, i) => (
+            <li
+              key={o.value}
+              id={`${baseId}-opt-${i}`}
+              role="option"
+              aria-selected={o.value === value}
+              className={`select__option ${i === active ? 'select__option--active' : ''}`}
+              onMouseMove={() => setActive(i)}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                choose(i);
+              }}
+            >
+              {o.icon && <Icon name={o.icon} size={16} className="control__icon" />}
+              <span>{o.label}</span>
+              {o.value === value && <Icon name="check" size={16} className="select__check" />}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}

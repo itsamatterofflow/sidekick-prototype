@@ -1,0 +1,21 @@
+.spinner {
+  display: inline-flex;
+  gap: var(--space-xxs);
+  align-items: center;
+  font-size: var(--text-body-lg);
+  color: var(--on-surface);
+}
+
+.spinner__ring {
+  flex: none;
+  border: 2px solid var(--primary-variant);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spinner-turn 0.8s linear infinite;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

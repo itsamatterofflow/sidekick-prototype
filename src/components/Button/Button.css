@@ -1,0 +1,132 @@
+/* Colors bound in the library: primary/primary, primary/on primary, primary variant,
+   blue020/030 (secondary + tertiary hover/click), surface, outline, on surface variant. */
+.btn {
+  display: inline-flex;
+  gap: var(--space-xxs);
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-label-md);
+  font-weight: 500;
+  line-height: var(--leading-none);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.btn--sm {
+  height: 28px;
+  padding: 0 var(--space-xxs);
+  font-size: var(--text-label-sm);
+  border-radius: var(--radius-md);
+}
+
+.btn--icon-only {
+  width: 40px;
+  padding: 0;
+}
+
+.btn--sm.btn--icon-only {
+  width: 28px;
+}
+
+.btn:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-width);
+}
+
+/* primary */
+.btn--primary {
+  color: var(--on-primary);
+  background: var(--primary);
+}
+
+.btn--primary:hover {
+  background: var(--primary-container);
+}
+
+.btn--primary:active {
+  background: var(--on-primary-variant);
+}
+
+/* secondary */
+.btn--secondary {
+  color: var(--on-surface-variant);
+  background: var(--surface);
+  border-color: var(--outline);
+}
+
+.btn--secondary:hover {
+  background: var(--primary-variant);
+  border-color: var(--primary-variant);
+}
+
+.btn--secondary:active {
+  background: var(--blue-020);
+  border-color: var(--blue-020);
+}
+
+/* tertiary */
+.btn--tertiary {
+  color: var(--primary);
+  background: var(--primary-variant);
+}
+
+.btn--tertiary:hover {
+  background: var(--blue-020);
+}
+
+.btn--tertiary:active {
+  background: var(--blue-030);
+}
+
+/* subtle: icon buttons in headers and menus (not a library variant; Fluent "subtle") */
+.btn--subtle {
+  color: var(--on-surface-variant);
+  background: transparent;
+}
+
+.btn--subtle:hover {
+  color: var(--on-surface);
+  background: var(--surface-high-contrast);
+}
+
+.btn--subtle:active {
+  background: var(--surface-dim);
+}
+
+/* disabled (library: gray fill, muted text, not-allowed cursor) */
+.btn:disabled:not(.btn--loading),
+.btn[aria-disabled='true'] {
+  color: var(--on-surface-container);
+  cursor: not-allowed;
+  background: var(--surface-high-contrast);
+  border-color: transparent;
+}
+
+.btn--loading {
+  cursor: progress;
+}
+
+.btn__spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-turn 0.8s linear infinite;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}

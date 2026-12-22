@@ -1,0 +1,92 @@
+.select {
+  position: relative;
+  min-width: 0;
+}
+
+.select__trigger {
+  text-align: left;
+  cursor: pointer;
+}
+
+.select__trigger:hover,
+.select__trigger--open {
+  background: var(--surface-container);
+  border-color: var(--surface-container);
+}
+
+.select__trigger:focus-visible {
+  border-color: var(--on-primary-variant);
+  outline: none;
+  box-shadow:
+    0 0 0 1px var(--on-primary-variant),
+    0 0 0 4px var(--outline-container);
+}
+
+.select__value,
+.select__placeholder {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.select__placeholder {
+  color: var(--on-surface-variant);
+}
+
+.select--sm .select__trigger {
+  width: auto;
+  min-height: 24px;
+  padding: 0 var(--space-xxs);
+  font-size: var(--text-body-md);
+}
+
+.select__menu {
+  position: absolute;
+  top: calc(100% + var(--space-xxxxs));
+  left: 0;
+  z-index: 50;
+  min-width: 100%;
+  max-height: 280px;
+  padding: var(--space-xxs);
+  margin: 0;
+  overflow: auto;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+}
+
+.select__menu:focus-visible {
+  outline: none;
+}
+
+.select__heading {
+  padding: var(--space-xxxxs) 0 var(--space-xxs);
+  font-size: var(--text-body-sm);
+  color: var(--on-surface-variant);
+  text-transform: uppercase;
+}
+
+.select__option {
+  display: flex;
+  gap: var(--space-xxs);
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--space-xxs) 0 var(--space-xl);
+  font-size: var(--text-body-lg);
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+}
+
+.select__option--active {
+  background: var(--primary-variant);
+}
+
+.select__check {
+  margin-left: auto;
+  color: var(--primary);
+}

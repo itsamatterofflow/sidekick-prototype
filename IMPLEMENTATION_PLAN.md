@@ -8,11 +8,11 @@
   Figma "Style Guide" file `69wPA4QH9n4Lh1Bqew7QaU`).
 - Not used: `~/Downloads/Sidekick Design Updates.fig` (sprint history, 146k layers) and
   `Sidekick Planning.fig`. Ignored by git.
-- Figma MCP calls so far: 14 successful (MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
+- Figma MCP calls so far: 21 successful (step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
   library: page list, session, buttons metadata, 2 variable defs) + 4 failed (2 on the old file
   key, 2 variable-defs calls on page nodes). Cache: `.figma-cache/`, references:
   `design-reference/`.
-- Last updated: 2026-12-22. Current step: **2 (component design system).** Step 1 (scaffold) done: lint, build and `scripts/qa/flow-scaffold.mjs` pass.
+- Last updated: 2026-12-22. Current step: **3 (Review Builder / Review Details).** Done: 1 scaffold, 2 component design system (`/design-system`; `flow-components.mjs` + `flow-scaffold.mjs` pass).
 
 ## 1. Inventory
 
@@ -159,6 +159,10 @@ changing any component.
   disallowed list for raw px in `padding|margin|gap|font-size|border-radius`), ignoring
   `tokens.css`. `npm run lint` runs it.
 
+## 4c. Components (step 2)
+
+`src/components/`: Button (primary, secondary, tertiary, subtle; sm/md; icon, loading, disabled), Field (label, required, hint, error wiring), TextField (leading icon, password reveal), TextArea, Select (listbox: keyboard, typeahead, heading, check), DateField, Tag (neutral, primary, container, soon, outline), Avatar, Card, Disclosure, Menu, StepItem, LinkCard, Dialog (native), Toast (provider + `useToast`), Spinner, Skeleton, AppHeader (builder/app), PageHeader, Icon + `iconMap.js`, Placeholder, ErrorBoundary. Added tokens: `--text-label-sm`, `--text-heading-md`, `--leading-none|body`, `--radius-md|lg`, `--shadow-raised`, `--scrim`.
+
 ## 5. Answers (2026-12-22) and deviations from Figma
 
 1. Scope: the Review Builder first (see step list). Lens, Digital Review Package and Task List
@@ -180,6 +184,11 @@ Not designed (built from existing patterns, flagged in the UI code comments):
 - Home list.
 
 Deviations:
+- Focus ring uses `--on-primary-variant` (dark blue) instead of `--outline-container`: the light blue failed WCAG 3:1 for focus indicators, and the library "Focused" samples show a dark ring.
+- Header logos are gray "logo" stand-ins until the Figma assets are exported (step 3, `download_assets`).
+- Avatars show initials on a tone instead of photos (no photo assets).
+- Date fields use the native date input (browser picker, locale format) styled like the Figma field.
+- Added a `subtle` button variant (Fluent subtle) for header icon buttons; it is not a library variant.
 - The two frames use different headers (the builder has the Sidekick logo + "Review Builder";
   the published view has a blue app icon + menu + notifications). Each screen keeps its own
   header for now, until Primary Navigation is in scope.

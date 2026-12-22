@@ -1,0 +1,18 @@
+.date-field {
+  position: relative;
+  cursor: pointer;
+}
+
+.date-field--empty .date-field__input {
+  color: var(--on-surface-variant);
+}
+
+/* The whole field opens the native picker (Chromium/WebKit). */
+.date-field__input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  cursor: pointer;
+  opacity: 0;
+}

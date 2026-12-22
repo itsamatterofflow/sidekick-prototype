@@ -1,0 +1,17 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
+.card--pad-md {
+  padding: var(--space-xl);
+}
+
+.card--pad-lg {
+  padding: var(--space-xl);
+}
+
+.card--pad-none {
+  padding: 0;
+}

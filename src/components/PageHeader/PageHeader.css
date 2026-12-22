@@ -1,0 +1,26 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: var(--space-xxs) var(--space-sm);
+  background: var(--surface);
+  border-bottom: 1px solid var(--outline);
+}
+
+.page-header__start,
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  min-width: 0;
+}
+
+.page-header__title {
+  font-size: var(--text-body-lg);
+  font-weight: 500;
+  line-height: var(--leading-none);
+}

@@ -175,14 +175,26 @@
   --text-body-md: 12px;
   --text-body-sm: 10px;
   /* label styles: from the Vitech UI Library (buttons use label/md) */
-  --text-label-md: 14px;
+  --text-label-md: 14px; /* label/md: 500, line-height 100% */
+  --text-label-sm: 12px; /* label/sm: 500, line-height 100% */
+  --text-heading-md: 18px; /* heading/md: 700, line-height 100% */
+  /* Library body styles map onto the Style Guide scale: body/md = --text-body-lg (14px),
+     body/sm = --text-body-md (12px). */
+  --leading-none: 1;
+  --leading-body: 1.25; /* multi-line paragraphs (Figma 100% is for single lines) */
 
   /* ---------- 5. Shape (not Figma variables; from the library's button spec) ---------- */
+  --radius-md: 4px; /* library "Medium" */
+  --radius-lg: 6px; /* library "Large" */
   --radius-control: 6px;
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
-  --focus-ring-color: var(--outline-container);
+  --focus-ring-color: var(
+    --on-primary-variant
+  ); /* library "Focused" samples; light blue failed 3:1 */
   --shadow-overlay: 0 4px 16px rgb(0 0 0 / 25%);
+  --shadow-raised: 0 2px 6px rgb(0 0 0 / 10%); /* toasts, menus (library toast) */
+  --scrim: rgb(0 0 0 / 50%); /* dialog backdrop (Login Assistance overlay) */
 }
 
 /* ---------- 2. Semantic (dark) ---------- */
