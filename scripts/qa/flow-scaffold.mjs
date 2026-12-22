@@ -37,14 +37,14 @@ step('new review creates draft rev-84 and opens builder');
 for (const [link, title, back] of [
   ['Lens', 'Lens builder'],
   ['Digital Review Package', 'Digital Review Package Builder', 'Review Details'],
-  ['Tasks', 'Task List builder'],
+  ['Tasks', 'Tasks Builder', 'Review Details'],
 ]) {
   await page.getByRole('link', { name: new RegExp(`^${link} (Start|Edit)`) }).click();
   await page.getByRole('heading', { level: 1, name: title }).waitFor();
   await page.getByRole('link', { name: back || 'Back to Review Details', exact: true }).click();
   await page.getByLabel('Guidance').waitFor();
 }
-step('builder steps reachable (Lens and Tasks placeholders, DRP builder) and back');
+step('builder steps reachable (Lens placeholder, DRP and Tasks builders) and back');
 
 await page.goto(base + '/reviews/rev-84/builder/nope');
 await page.getByRole('heading', { name: 'Page not found' }).waitFor();

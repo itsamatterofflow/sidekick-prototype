@@ -1,11 +1,12 @@
 // Library: list rows with check mark (DRP "Project Browser", 5623:388683): header with a
 // title and "Select All", rows that toggle on click / Space / Enter, ↑/↓/Home/End to move.
-// Props: title, items [{ id, label, hint }], selected (Set), onChange(nextSet), emptyText.
+// Props: title, items [{ id, label, hint }], selected (Set), onChange(nextSet), emptyText,
+// single (one choice: no Select All; picking a row passes a Set with only that row).
 import { useId, useRef, useState } from 'react';
 import Icon from '../Icon/Icon.jsx';
 import './SelectableList.css';
 
-export default function SelectableList({ title, items, selected, onChange, emptyText }) {
+export default function SelectableList({ title, items, selected, onChange, emptyText, single }) {
   const titleId = useId();
   const [focusId, setFocusId] = useState(null);
   const refs = useRef(new Map());
@@ -13,6 +14,10 @@ export default function SelectableList({ title, items, selected, onChange, empty
   const allOn = items.length > 0 && items.every((i) => selected.has(i.id));
 
   const toggle = (id) => {
+    if (single) {
+      onChange(selected.has(id) ? new Set() : new Set([...selected, id]));
+      return;
+    }
     const next = new Set(selected);
     if (next.has(id)) next.delete(id);
     else next.add(id);
@@ -49,23 +54,25 @@ export default function SelectableList({ title, items, selected, onChange, empty
         <span className="slist__title" id={titleId}>
           {title}
         </span>
-        <label className="slist__all">
-          <input
-            type="checkbox"
-            checked={allOn}
-            disabled={!items.length}
-            onChange={toggleAll}
-            aria-describedby={titleId}
-          />
-          Select All
-        </label>
+        {!single && (
+          <label className="slist__all">
+            <input
+              type="checkbox"
+              checked={allOn}
+              disabled={!items.length}
+              onChange={toggleAll}
+              aria-describedby={titleId}
+            />
+            Select All
+          </label>
+        )}
       </div>
       {items.length ? (
         <ul
           className="slist__list"
           role="listbox"
           aria-labelledby={titleId}
-          aria-multiselectable="true"
+          aria-multiselectable={single ? undefined : true}
         >
           {items.map((item, i) => {
             const on = selected.has(item.id);

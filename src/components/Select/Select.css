@@ -118,3 +118,58 @@
 .select--compact .select__menu {
   min-width: 200px;
 }
+
+/* Popover wrapper: bare = just the listbox; with search = search field + listbox in one panel. */
+.select__pop--bare {
+  display: contents;
+}
+
+.select__pop:not(.select__pop--bare) {
+  position: absolute;
+  top: calc(100% + var(--space-xxxxs));
+  left: 0;
+  z-index: 50;
+  display: grid;
+  gap: var(--space-xxs);
+  width: max(100%, 240px);
+  padding: var(--space-xxs);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+}
+
+.select__menu--searchable {
+  position: static;
+  min-width: 0;
+  max-height: 240px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.select__search {
+  display: flex;
+  gap: var(--space-xxs);
+  align-items: center;
+  padding: 0 var(--space-xs);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+}
+
+.select__search:focus-within {
+  border-color: var(--primary);
+}
+
+.select__search-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0;
+  font: inherit;
+  font-size: var(--text-body-lg);
+  color: var(--on-surface);
+  background: none;
+  border: 0;
+  outline: none;
+}

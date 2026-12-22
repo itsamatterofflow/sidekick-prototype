@@ -8,11 +8,11 @@
   Figma "Style Guide" file `69wPA4QH9n4Lh1Bqew7QaU`).
 - Not used: `~/Downloads/Sidekick Design Updates.fig` (sprint history, 146k layers) and
   `Sidekick Planning.fig`. Ignored by git.
-- Figma MCP calls so far: 38 successful (step 6b: metadata for DRP Builder 5623:388654 and Task List Builder 5623:396757, 8 DRP screenshots; step 5b: Home 244424:21604 metadata + screenshot; step 4: 2 × `download_assets` on 244427:59943 for the app icon (cropped from the 2× render) and the "In Progress" status SVG; step 3: builder screen + nav metadata, logo `download_assets` on 5623:7710; step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
+- Figma MCP calls so far: 45 successful (step 6c: 7 Task List setup screenshots; step 6b: metadata for DRP Builder 5623:388654 and Task List Builder 5623:396757, 8 DRP screenshots; step 5b: Home 244424:21604 metadata + screenshot; step 4: 2 × `download_assets` on 244427:59943 for the app icon (cropped from the 2× render) and the "In Progress" status SVG; step 3: builder screen + nav metadata, logo `download_assets` on 5623:7710; step 2: variable defs on both review screens; screenshots of library buttons, inputs, dropdowns, pop ups, toasts; MLP: + Review Details builder and published, metadata + screenshot each; MLP: session, page list, Login metadata, 2 screenshots;
   library: page list, session, buttons metadata, 2 variable defs) + 4 failed (2 on the old file
   key, 2 variable-defs calls on page nodes). Cache: `.figma-cache/`, references:
   `design-reference/`.
-- Last updated: 2026-12-22. Current step: **6c (Task List builder, 5623:396757).** Then Lens builder (no Figma page yet), then 8 QA pass. Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list, Lead multi-select, 5 Home list, 5b Home work items (244424:21604) + ☰ navigation panel + All Reviews, 6 Sign in + route guard + sign-out, 6b Digital Review Package builder. QA scripts: `flow-package`, `flow-signin`, `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details`, `flow-home` (all pass).
+- Last updated: 2026-12-22. Current step: **8 (QA pass).** Lens builder stays a placeholder until there is a Figma page. Task List builder follow-ups available in Figma: custom task (5623:396771), import from library (5623:396833, 5623:396846), task properties panel (5623:396859), Stakeholders tab. Done: 1 scaffold, 2 component design system, 3 Review Builder / Review Details, 4 Published Review Details + task list, Lead multi-select, 5 Home list, 5b Home work items (244424:21604) + ☰ navigation panel + All Reviews, 6 Sign in + route guard + sign-out, 6b Digital Review Package builder, 6c Task List builder. QA scripts: `flow-tasks`, `flow-package`, `flow-signin`, `flow-scaffold`, `flow-components`, `flow-review-builder`, `flow-review-details`, `flow-home` (all pass).
 
 ## 1. Inventory
 
@@ -101,7 +101,11 @@ their screens.
 6b. Digital Review Package builder, class folders flow (5623:388655): projects phase (Repository
    Explorer, loading, chips) → content phase (one card per project, Model Content Selection in
    Classic mode, loading, Preview / Update Content) → Finish. Reusable Tree, SelectableList, Tabs.
-6c. Task List builder (5623:396757). Lens builder: placeholder until there is a Figma page.
+6c. Task List builder, "task list setup" (5623:396780): task lists with name, searchable multi
+   assignee, due date, ⋮ (duplicate / delete), collapse; task rows with type, name, description,
+   review object picked from the DRP; add / reorder / remove tasks; Save As Task Library; autosave;
+   Finish validates. Publishing turns the lists into tasks (one per assignee).
+   Lens builder: placeholder until there is a Figma page.
 7. Later (when you send screens): Primary Navigation, Notifications, All Reviews, the Task
    pages, All Tasks, All Conversations, Administrative.
 8. QA pass: axe, keyboard, reduced motion, responsive 1024/1280/1440 plus tablet 768.
@@ -192,6 +196,7 @@ Not designed (built from existing patterns, flagged in the UI code comments):
 - All Reviews page (the old Home list) and the ☰ navigation panel (New review, Home, All Reviews).
 
 Deviations:
+- Step 6c (Task List builder): codes read "<review code>-L1-T1" instead of "PRO-123-456". The Task Type select keeps its label after a type is chosen (Figma shrinks it to an icon). Drag dots are shown, but reordering is Move up / Move down in the task ⋮ menu (keyboard friendly). The list ⋮ menu offers Duplicate / Delete (Figma's options menu 5623:396902 isn't built in detail). The numbered-list and pin icons in the list header are left out. Finish validates (not designed): inline errors under the row, warning toast, focus on the first. Save As Task Library only shows a toast. The review-object picker lists only what the review's Digital Review Package holds, shows an empty state linking to the DRP builder, and leaves out view Preview thumbnails. Stakeholders tab says "coming later". Assignees use the Select with a new search option; 4 people added from the Figma menu (data version 4).
 - Step 6b (DRP builder): the mock repository uses a consistent aerospace story instead of "Folder Name" / "Lorem Ipsum Project" / "Entity". Added (not in Figma): check marks and a Cancel / Add footer in Repository Explorer, search also matches folder names, removable project chips (all chips shown instead of "6+"), a Cancel / Save content footer and item counts in Model Content Selection, the Preview Content dialog, and Finish returning to Review Details with a toast (the step then shows Edit). Header actions are Previous / Next, then Previous / Finish (Figma also shows Publish in the content phase). Containment and Packages tabs say "coming later" (separate Figma flows 5623:388755, 7914:36676). The restricted project shows as "Unknown" with the Figma permission message. Toasts now sit below the page header so they never cover header actions.
 - Step 6 (Sign in): empty fields show "Enter your username." / "Enter your password." (not in Figma). On wrong credentials "Forgot password?" stays under the error (Figma hides it) so help is still reachable. Title uses heading/md 18px (Figma ~20px); page background uses `--surface-variant`. Every page except Login and /design-system needs a session; after sign-in you return to the page you asked for. The header avatar opens an account menu with Sign out (not in Figma). The Demo panel shows the demo login and a Sign out link; Reset demo keeps you signed in. No-license screen and Session Recovery: later.
 - All Reviews (not designed, was the step-5 Home): Drafts and Published groups of card rows (name, ID, modified time, lead avatars, Draft or review-state tag), empty state with New review, loading skeleton.

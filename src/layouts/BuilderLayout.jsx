@@ -44,7 +44,9 @@ export default function BuilderLayout({
                   status={
                     s.key === current
                       ? 'current'
-                      : s.key === 'details' || (s.key === 'package' && review?.package?.complete)
+                      : s.key === 'details' ||
+                          (s.key === 'package' && review?.package?.complete) ||
+                          (s.key === 'tasks' && review?.tasksComplete)
                         ? 'edit'
                         : 'start'
                   }

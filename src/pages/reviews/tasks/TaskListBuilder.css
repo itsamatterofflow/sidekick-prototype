@@ -1,0 +1,194 @@
+.tl {
+  padding: var(--space-xxs) var(--space-md) var(--space-xl);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
+.tl .tabs__list {
+  margin: 0 calc(var(--space-md) * -1);
+  padding: 0 var(--space-xxs);
+  border-bottom: 1px solid var(--outline);
+}
+
+.tl__body {
+  display: grid;
+  gap: var(--space-xl);
+  padding-top: var(--space-md);
+}
+
+.tl__soon,
+.tl__empty {
+  padding: var(--space-xl) 0;
+  font-size: var(--text-body-lg);
+  color: var(--on-surface-variant);
+}
+
+.tl__save {
+  font-size: var(--text-body-md);
+  color: var(--on-surface-variant);
+}
+
+.tl__list {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+}
+
+.tl__head,
+.tl__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+}
+
+.tl__head {
+  border-bottom: 1px solid var(--outline);
+}
+
+.tl__req {
+  display: inline-flex;
+  gap: var(--space-xxxxs);
+  align-items: flex-start;
+}
+
+.tl__star {
+  font-size: var(--text-body-md);
+  color: var(--red-120);
+}
+
+.tl__name {
+  width: 200px;
+}
+
+/* Compact inputs (library "input compact", 28px) like the Figma rows. */
+.tl__list .control {
+  min-height: 28px;
+  padding: 0 var(--space-xs);
+}
+
+.tl__list .control__input {
+  height: 26px;
+}
+
+.tl__date {
+  width: 150px;
+}
+
+.tl__head-end,
+.tl__row-end {
+  display: inline-flex;
+  gap: var(--space-xxxs);
+  align-items: center;
+  margin-left: auto;
+}
+
+.tl__toggle .icon,
+.tl__toggle svg {
+  transition: transform 0.15s;
+}
+
+.tl__toggle--closed svg {
+  transform: rotate(-90deg);
+}
+
+.tl__assignee {
+  display: inline-flex;
+  gap: var(--space-xxs);
+  align-items: center;
+}
+
+.tl__more {
+  font-size: var(--text-body-md);
+  color: var(--on-surface-variant);
+}
+
+.tl__tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tl__task {
+  border-bottom: 1px solid var(--outline);
+}
+
+.tl__grip {
+  color: var(--on-surface-variant);
+}
+
+.tl__num {
+  min-width: 1ch;
+  font-size: var(--text-body-md);
+}
+
+.tl__code {
+  font-size: var(--text-body-md);
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+}
+
+.tl__type {
+  flex: none;
+}
+
+.tl__field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.tl__object {
+  flex: 0 1 220px;
+  width: auto;
+  min-width: 0;
+}
+
+.tl__object .select__value,
+.tl__object .select__placeholder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tl__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  justify-content: space-between;
+  padding: var(--space-xxs) var(--space-sm);
+}
+
+.tl__errors {
+  display: flex;
+  gap: var(--space-xxxxs);
+  align-items: center;
+  margin: 0;
+  padding: 0 var(--space-md) var(--space-xs);
+  font-size: var(--text-body-md);
+  color: var(--red-120);
+}
+
+.tl__errors svg {
+  flex: none;
+}
+
+/* review object picker */
+.rop {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+
+.rop__views {
+  height: calc(420px + var(--space-xs));
+}
+
+.rop__empty {
+  display: grid;
+  gap: var(--space-md);
+  justify-items: start;
+  margin-top: var(--space-sm);
+  color: var(--on-surface-variant);
+}

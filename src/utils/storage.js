@@ -1,9 +1,10 @@
 // All prototype data lives in localStorage behind this module. Calls that would hit a server
 // are async with a short fake delay so loading states are visible.
 import { buildSeed, SEED_STATES } from '../seed/index.js';
+import { entityById } from '../seed/repository.js';
 
 const PREFIX = 'sidekick:';
-const DATA_VERSION = 3; // 2: leadIds; 3: work-item fields on tasks (Home) // bump when the data shape changes; old data is re-seeded
+const DATA_VERSION = 4; // 2: leadIds; 3: work-item fields on tasks (Home); 4: more people // bump when the data shape changes; old data is re-seeded
 
 export const KEYS = {
   data: 'data',
@@ -131,6 +132,12 @@ export const reviews = {
     return reviews.update(id, { package: { ...prev, ...patch } });
   },
 
+  // Task List builder (5623:396780): mark the step done.
+  async saveTasks(id) {
+    await delay(400, 700);
+    return reviews.update(id, { tasksComplete: true });
+  },
+
   async unpublish(id) {
     await delay(300, 600);
     return reviews.update(id, { status: 'draft', reviewState: undefined });
@@ -138,7 +145,37 @@ export const reviews = {
 
   async publish(id) {
     await delay();
-    return reviews.update(id, { status: 'published', reviewState: 'Accepting Comments' });
+    const r = reviews.get(id);
+    // Built task lists become one task per assignee (Home work items, task list page).
+    const built = [];
+    const now = new Date().toISOString();
+    (r?.taskLists || []).forEach((l, li) =>
+      l.tasks
+        .filter((t) => t.type && t.name.trim())
+        .forEach((t, ti) =>
+          l.assigneeIds.forEach((assigneeId) =>
+            built.push({
+              id: `t-${t.id}-${assigneeId}`,
+              type: 'review',
+              code: `${r.code}-${li + 1}${String(ti + 1).padStart(2, '0')}`,
+              title: t.name.trim(),
+              description: t.description.trim() || `${t.type} task from “${l.name}”.`,
+              assigneeId,
+              status: 'Not started',
+              fileName: t.objectId ? entityById(t.objectId)?.label || '' : '',
+              createdAt: now,
+              dueDate: l.dueDate || r.closingDate,
+              comments: { resolved: 0, total: 0 },
+              notifications: 0,
+            }),
+          ),
+        ),
+    );
+    return reviews.update(id, {
+      status: 'published',
+      reviewState: 'Accepting Comments',
+      ...(built.length ? { tasks: built } : {}),
+    });
   },
 };
 
