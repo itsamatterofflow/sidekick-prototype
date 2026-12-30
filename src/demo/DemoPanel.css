@@ -3,12 +3,15 @@
   right: var(--space-md);
   bottom: var(--space-md);
   z-index: 1000;
-  min-width: 220px;
   font-size: var(--text-body-md);
   color: var(--on-inverse-surface);
   background: var(--inverse-surface);
   border-radius: var(--radius-control);
   box-shadow: var(--shadow-overlay);
+}
+
+.demo-panel[open] {
+  width: 240px;
 }
 
 .demo-panel__summary {
@@ -46,12 +49,17 @@
   cursor: pointer;
 }
 
+.demo-panel__row--wrap {
+  flex-wrap: wrap;
+}
+
 .demo-panel__hint {
   color: var(--on-surface-container);
 }
 
 .demo-panel__links {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-sm);
 }
 

@@ -1,0 +1,485 @@
+/* Task page frame, task bar and diagram (4395:1301325, 8912:715990). */
+.te {
+  display: flex;
+  height: 100%;
+}
+
+.te__view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.te-crumb {
+  display: flex;
+  gap: var(--space-xxs);
+  align-items: center;
+  min-width: 0;
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--outline-variant);
+}
+
+.te-crumb a {
+  display: inline-flex;
+  gap: var(--space-xxs);
+  align-items: center;
+  min-width: 0;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.te-crumb a:hover {
+  text-decoration: underline;
+}
+
+.te-crumb svg {
+  flex: none;
+}
+
+.te-crumb__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--outline);
+}
+
+.tb__row {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+  height: 51px;
+  padding: 0 var(--space-xxxxs) 0 var(--space-md);
+}
+
+.tb__number {
+  font-size: var(--text-body-md);
+}
+
+.tb__view {
+  margin-left: 0;
+}
+
+.tb__title {
+  flex: 0 1 auto;
+  min-width: 80px;
+  overflow: hidden;
+  font-size: var(--text-label-md);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb__description {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tb__expand {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 50%;
+}
+
+.tb__expand[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.tb__full {
+  max-width: 80ch;
+  padding: 0 var(--space-md) var(--space-sm);
+}
+
+.tb__people {
+  display: flex;
+  flex: none;
+}
+
+.tb__people > * + * {
+  margin-left: calc(-1 * var(--space-xxxxs));
+}
+
+.tb__extra {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: var(--text-body-sm);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 50%;
+}
+
+/* ---------- diagram ---------- */
+.dg {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--surface-variant);
+  background-image: radial-gradient(var(--outline-variant) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dg__canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.dg__canvas--pan {
+  cursor: grab;
+  touch-action: none;
+}
+
+.dg__canvas--pan:active {
+  cursor: grabbing;
+}
+
+.dg__canvas--pan .dg-node {
+  pointer-events: none;
+}
+
+.dg__canvas--comment .dg-node {
+  cursor: copy;
+}
+
+.dg__sheet {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--diagram-ink);
+  background: var(--white);
+}
+
+.dg__frame,
+.dg__line,
+.dg__edge {
+  fill: none;
+  stroke: var(--diagram-ink);
+}
+
+.dg__frame {
+  stroke-width: 2;
+}
+
+.dg__foot {
+  fill: var(--black-005);
+  stroke: var(--diagram-ink);
+}
+
+.dg__fill {
+  fill: var(--diagram-ink);
+}
+
+.dg__title {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-size: var(--text-body-md);
+}
+
+.dg__meta {
+  position: absolute;
+  top: 708px;
+  padding: 0 var(--space-xxxxs);
+  font-size: var(--text-body-sm);
+}
+
+.dg__meta > span {
+  display: block;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dg-node {
+  position: absolute;
+  width: 86px;
+  height: 42px;
+  padding: 0;
+  color: var(--diagram-ink);
+  cursor: pointer;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  transform: translate(-50%, -50%);
+}
+
+.dg-node__box {
+  position: absolute;
+  inset: 1px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: var(--text-body-sm);
+  line-height: 1.1;
+  text-align: center;
+  background: var(--diagram-node);
+  border: 1px solid var(--diagram-ink);
+  border-radius: var(--radius-md);
+}
+
+.dg-node__label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.dg-node__box::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.dg-node:hover .dg-node__box::after {
+  background: var(--diagram-hover);
+}
+
+.dg-node--linked {
+  background: var(--white);
+  border-color: var(--on-surface-variant);
+}
+
+.dg-node--shown {
+  border-color: var(--blue-130);
+}
+
+.dg-node--selected {
+  background: var(--white);
+  box-shadow: 0 0 0 4px var(--diagram-selected);
+}
+
+.dg-node__count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  line-height: var(--leading-none);
+  color: var(--white);
+  background: var(--on-surface-variant);
+  border-radius: 50%;
+}
+
+.dg-node--shown .dg-node__count {
+  background: var(--blue-130);
+}
+
+/* 64px (Figma: 40px) keeps the zoom control clear of the Demo panel. */
+.dg__tools {
+  position: absolute;
+  right: 40px;
+  bottom: 64px;
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.dg__tools > * {
+  pointer-events: auto;
+}
+
+.dg__gap {
+  flex: 0 1 52px;
+}
+
+.dg-tool,
+.dg-zoom {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  box-shadow: var(--shadow-tool);
+}
+
+.dg-tool {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.dg-tool:hover:enabled {
+  background: var(--surface-container);
+}
+
+.dg-tool--on {
+  color: var(--primary);
+  background: var(--surface-container);
+  border-color: var(--primary-outline);
+}
+
+.dg-tool:disabled {
+  color: var(--on-surface-container);
+  cursor: not-allowed;
+  background: var(--surface-dim);
+}
+
+.dg-tool::after {
+  position: absolute;
+  bottom: calc(100% + var(--space-xxs));
+  left: 50%;
+  padding: var(--space-xxs) var(--space-sm);
+  font-size: var(--text-body-md);
+  color: var(--on-surface);
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+  content: attr(data-tip);
+  transform: translateX(-50%);
+}
+
+.dg-tool:hover::after,
+.dg-tool:focus-visible::after {
+  visibility: visible;
+}
+
+.dg-slash {
+  position: relative;
+  display: inline-grid;
+}
+
+.dg-slash::after {
+  position: absolute;
+  top: 50%;
+  left: -1px;
+  width: 26px;
+  height: 2px;
+  background: currentcolor;
+  border-radius: var(--radius-md);
+  box-shadow: 0 -2px 0 var(--surface);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.dg-zoom {
+  display: grid;
+  flex: none;
+  gap: var(--space-xs);
+  place-items: center;
+  width: 56px;
+  padding: var(--space-md) 0;
+  border-radius: var(--space-xxl);
+}
+
+.dg-zoom button {
+  display: inline-flex;
+  padding: 0;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.dg-zoom button:disabled {
+  color: var(--on-surface-container);
+  cursor: not-allowed;
+}
+
+.dg-zoom input {
+  width: 18px;
+  height: 120px;
+  margin: 0;
+  cursor: pointer;
+  direction: rtl;
+  writing-mode: vertical-lr;
+  accent-color: var(--primary);
+}
+
+@media (width <= 1280px) {
+  .c-panel {
+    width: 340px;
+  }
+
+  .dg__tools {
+    right: var(--space-md);
+    gap: var(--space-xxs);
+  }
+
+  .dg__gap {
+    flex-basis: var(--space-sm);
+  }
+
+  .tb__description {
+    visibility: hidden;
+  }
+}
+
+@media (width <= 1024px) {
+  .dg-tool,
+  .dg-zoom {
+    width: 44px;
+  }
+
+  .dg-tool {
+    height: 44px;
+  }
+
+  .dg-tool--optional,
+  .tb__entity,
+  .tb__people {
+    display: none;
+  }
+}
+
+@media (width <= 720px) {
+  .te {
+    flex-direction: column-reverse;
+  }
+
+  .c-panel {
+    flex: 1 1 55%;
+    width: 100%;
+    border-top: 1px solid var(--outline);
+    border-right: 0;
+  }
+
+  .te__view {
+    flex: 1 1 45%;
+    min-height: 0;
+  }
+
+  .tb__due,
+  .dg-zoom {
+    display: none;
+  }
+
+  .dg__tools {
+    bottom: var(--space-xs);
+  }
+}

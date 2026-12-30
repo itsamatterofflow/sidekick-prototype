@@ -7,6 +7,18 @@
   padding: var(--space-xxxl);
 }
 
+.app-layout--fill {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.app-layout--fill .app-layout__main {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+}
+
 @media (width <= 600px) {
   .app-layout__main {
     padding: var(--space-md);

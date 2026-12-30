@@ -28,8 +28,8 @@ await page.waitForURL('**/reviews/rev-82');
 step('published review opens details');
 await page.getByRole('link', { name: 'Tasks' }).click();
 await page.getByRole('link', { name: /Review flight computer redundancy/ }).click();
-await page.getByRole('heading', { name: 'Task Execution' }).waitFor();
-step('details → tasks → task execution placeholder');
+await page.getByRole('heading', { level: 1, name: 'Review flight computer redundancy' }).waitFor();
+step('details → tasks → task execution');
 
 await page.goto(base + '/reviews/new');
 await page.waitForURL('**/reviews/rev-84/builder');

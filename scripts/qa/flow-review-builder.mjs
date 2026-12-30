@@ -24,7 +24,7 @@ const ymd = (days) => {
 };
 
 await page.goto(base + '/');
-await page.evaluate(() => window.__app.seed('default'));
+await page.evaluate(() => window.__app.seed('blank'));
 
 // Load: skeleton, then the form with the draft's name.
 await page.goto(base + '/reviews/rev-83/builder', { waitUntil: 'commit' });

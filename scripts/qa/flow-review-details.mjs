@@ -1,5 +1,5 @@
 // Click-through for the published Review Details (244427:59943), its cards, the task
-// list and Task Execution placeholder, state changes and "Move back to draft".
+// list and Task Execution, state changes and "Move back to draft".
 // Usage: node scripts/qa/flow-review-details.mjs <baseUrl> <outDir>
 import { chromium } from 'playwright';
 import fs from 'node:fs';
@@ -91,11 +91,11 @@ assert((await page.locator('.task-row').count()) === 5, 'expected 5 tasks');
 for (const s of ['In progress', 'Not started', 'Complete'])
   await page.getByText(s).first().waitFor();
 await page.getByRole('link', { name: /Review flight computer redundancy/ }).click();
-await page.getByRole('heading', { name: 'Task Execution' }).waitFor();
-await page.getByRole('link', { name: 'Back to tasks' }).click();
+await page.getByRole('heading', { level: 1, name: 'Review flight computer redundancy' }).waitFor();
+await page.getByRole('link', { name: /Back to tasks/ }).click();
 await page.getByRole('link', { name: 'Review Details' }).click();
 await page.waitForURL('**/reviews/rev-82');
-step('Tasks card → 5 tasks with status → Task Execution placeholder → back');
+step('Tasks card → 5 tasks with status → Task Execution → back');
 
 // Header buttons and menu.
 await page.getByRole('button', { name: /Notifications, 2 unread/ }).click();
@@ -120,7 +120,8 @@ await page.waitForURL('**/reviews/rev-82');
 await page.getByRole('heading', { level: 1, name: 'Lunar Lander Avionics PDR' }).waitFor();
 step('Move back to draft → builder → publish again');
 
-// Redirects, empty tasks, 404.
+// Redirects, empty tasks, 404. The blank draft has no description or tasks.
+await page.evaluate(() => window.__app.seed('blank'));
 await page.goto(base + '/reviews/rev-83');
 await page.waitForURL('**/reviews/rev-83/builder');
 await page.evaluate(() =>

@@ -1,16 +1,34 @@
 // Not in Figma: floating, collapsible "Demo" panel for switching seeded states during a demo.
-// Props: none. Reset demo clears saved views and data but keeps you signed in.
+// On a task page it can also play a teammate changing comments (Figma "real time commenting
+// updates"). Props: none. Reset demo clears saved views and data but keeps you signed in.
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useMatch, useNavigate, useSearchParams } from 'react-router';
+import { comments } from '../utils/commentStore.js';
 import * as storage from '../utils/storage.js';
 import { SEED_LABELS, SEED_STATES } from '../seed/index.js';
 import { useStorageVersion } from '../utils/useStorage.js';
 import './DemoPanel.css';
 
+const TEAMMATE = [
+  ['new', 'adds a comment'],
+  ['edit', 'edits theirs'],
+  ['delete', 'deletes theirs'],
+  ['conflict', 'changes mine'],
+];
+
 export default function DemoPanel() {
   useStorageVersion();
   const navigate = useNavigate();
   const [state, setState] = useState(storage.currentState());
+
+  const task = useMatch('/reviews/:id/tasks/:taskId')?.params;
+  const [params] = useSearchParams();
+  const [note, setNote] = useState('');
+
+  const teammate = (kind) => {
+    const ok = comments.simulate(task.id, task.taskId, params.get('conversation'), kind);
+    setNote(ok ? 'Sent. Refresh the comments panel.' : 'Nothing here for a teammate to change.');
+  };
 
   const apply = () => {
     storage.seed(state);
@@ -46,6 +64,21 @@ export default function DemoPanel() {
             Reset demo
           </button>
         </div>
+        {task && (
+          <div className="demo-panel__field" role="group" aria-label="Teammate activity">
+            <span>A teammate…</span>
+            <div className="demo-panel__row demo-panel__row--wrap">
+              {TEAMMATE.map(([kind, label]) => (
+                <button key={kind} type="button" onClick={() => teammate(kind)}>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <span className="demo-panel__hint" role="status">
+              {note}
+            </span>
+          </div>
+        )}
         <p className="demo-panel__hint">
           Sign in: {storage.DEMO_LOGIN.username} / {storage.DEMO_LOGIN.password}
         </p>

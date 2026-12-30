@@ -19,7 +19,7 @@ const assert = (cond, msg) => {
 const focused = (loc) => loc.evaluate((el) => el === document.activeElement);
 
 await page.goto(base + '/');
-await page.evaluate(() => window.__app.seed('default'));
+await page.evaluate(() => window.__app.seed('blank'));
 
 // Entry from the builder step list.
 await page.goto(base + '/reviews/rev-83/builder');

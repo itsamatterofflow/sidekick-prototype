@@ -17,6 +17,12 @@
   letter-spacing: -0.04em;
 }
 
+.avatar--lg {
+  width: 32px;
+  height: 32px;
+  font-size: var(--text-body-md);
+}
+
 .avatar--red {
   color: var(--red-120);
   background: var(--red-015);

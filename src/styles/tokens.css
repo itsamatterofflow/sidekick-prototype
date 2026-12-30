@@ -194,6 +194,13 @@
   ); /* library "Focused" samples; light blue failed 3:1 */
   --shadow-overlay: 0 4px 16px rgb(0 0 0 / 25%);
   --shadow-raised: 0 2px 6px rgb(0 0 0 / 10%); /* toasts, menus (library toast) */
+  /* Task diagram (GENESYS content colors and entity states, 8912:715990) and comment types */
+  --diagram-node: #f0e68c;
+  --diagram-ink: #000000;
+  --diagram-selected: rgb(5 166 255 / 25%);
+  --diagram-hover: rgb(5 166 255 / 70%);
+  --shadow-tool: 2px 2px 5px rgb(53 59 65 / 17%);
+  --comment-question: #ffa92e; /* orange "question" icon in the comment frames */
   --scrim: rgb(0 0 0 / 50%); /* dialog backdrop (Login Assistance overlay) */
 }
 

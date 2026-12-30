@@ -6,7 +6,7 @@ import './styles/base.css';
 import App from './App.jsx';
 import * as storage from './utils/storage.js';
 
-// Dev-only hook for QA scripts: window.__app.seed('default' | 'empty') seeds and signs in,
+// Dev-only hook for QA scripts: window.__app.seed('default' | 'blank' | 'empty') seeds and signs in,
 // window.__app.reset() clears everything (signed out), window.__app.signOut().
 if (import.meta.env.DEV) {
   window.__app = {

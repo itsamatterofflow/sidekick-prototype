@@ -1,6 +1,6 @@
 // Fluent Avatar as used in the frames (header "MV", Lead / Created By lists).
 // Photos aren't in the prototype, so every person gets initials on a tone.
-// Props: person { name, initials, tone }, size 'sm' (16px) | 'md' (24px), showName (bool).
+// Props: person { name, initials, tone }, size 'sm' (16px) | 'md' (24px) | 'lg' (32px), showName (bool).
 import './Avatar.css';
 
 export default function Avatar({ person, size = 'md', showName = false }) {

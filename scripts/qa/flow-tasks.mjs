@@ -20,7 +20,7 @@ const focused = (loc) => loc.evaluate((el) => el === document.activeElement);
 
 await page.goto(base + '/');
 await page.evaluate(() => {
-  window.__app.seed('default');
+  window.__app.seed('blank');
   // A Digital Review Package with Thermal Control System content to pick review objects from.
   window.__app.storage.reviews.update('rev-83', {
     package: {

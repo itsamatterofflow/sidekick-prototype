@@ -1,6 +1,8 @@
-// "default" demo state: one draft review in the builder and two published reviews whose
+// "default" demo state: one filled-in draft review in the builder and two published reviews whose
 // tasks are the work items on Home (244424:21604). Dates are relative to `now`.
 // Task types: 'review' (open the task) and 'comment' (resolve a comment; go to conversation).
+import { buildConversations } from './conversations.js';
+import { draftExample } from './draftExample.js';
 import { PEOPLE } from './people.js';
 
 const day = 24 * 60 * 60 * 1000;
@@ -11,7 +13,25 @@ export function build(now) {
   const t = now.getTime();
   const at = (days, hours = 0) => iso(new Date(t + days * day + hours * 3600 * 1000));
   const on = (days) => ymd(new Date(t + days * day));
-  return {
+  const conversations = buildConversations({ at });
+  // Review tasks carry their conversations; the comment counts on Home come from them.
+  const withConversations = (r) => ({
+    ...r,
+    tasks: r.tasks.map((task) => {
+      if (task.type !== 'review') return task;
+      const list = conversations[`${r.id}/${task.id}`] || [];
+      return {
+        ...task,
+        conversations: list,
+        commentSeq: Math.max(0, ...list.flatMap((c) => c.messages.map((m) => m.number))),
+        comments: {
+          resolved: list.filter((c) => c.messages.some((m) => m.type === 'decision')).length,
+          total: list.length,
+        },
+      };
+    }),
+  });
+  const state = {
     currentUserId: 'maria',
     people: PEOPLE,
     reviews: [
@@ -49,7 +69,6 @@ export function build(now) {
             fileName: 'FeedSystem_Regulators_v2.4',
             createdAt: at(-14),
             dueDate: on(4),
-            comments: { resolved: 6, total: 9 },
             notifications: 2,
           },
           {
@@ -64,7 +83,6 @@ export function build(now) {
             fileName: 'FeedSystem_Pressurization_v1.3',
             createdAt: at(-13),
             dueDate: on(5),
-            comments: { resolved: 0, total: 4 },
             notifications: 0,
           },
           {
@@ -72,6 +90,7 @@ export function build(now) {
             type: 'comment',
             code: 'PFS-FUI-003',
             title: 'Resolve PFS-1-T-1-C-4',
+            source: { taskId: 't1', conversationId: 'c4' },
             description: '',
             assigneeId: 'maria',
             status: 'In progress',
@@ -90,6 +109,7 @@ export function build(now) {
             type: 'comment',
             code: 'PFS-FUI-004',
             title: 'Resolve PFS-1-T-2-C-1',
+            source: { taskId: 't2', conversationId: 'c1' },
             description: '',
             assigneeId: 'daisy',
             status: 'Complete',
@@ -139,7 +159,6 @@ export function build(now) {
             fileName: 'Avionics_FlightComputer_v3.2',
             createdAt: at(-5),
             dueDate: on(9),
-            comments: { resolved: 8, total: 12 },
             notifications: 4,
           },
           {
@@ -154,7 +173,6 @@ export function build(now) {
             fileName: 'Avionics_PowerBudget_v3.2',
             createdAt: at(-5, 1),
             dueDate: on(10),
-            comments: { resolved: 0, total: 5 },
             notifications: 0,
           },
           {
@@ -169,14 +187,14 @@ export function build(now) {
             fileName: 'FlightControlUnit_Interfaces_v1.8',
             createdAt: at(-5, 2),
             dueDate: on(8),
-            comments: { resolved: 7, total: 7 },
             notifications: 0,
           },
           {
             id: 't4',
             type: 'comment',
             code: 'LLA-FUI-004',
-            title: 'Resolve LLA-1-T-4-C-2',
+            title: 'Resolve LLA-1-T-3-C-2',
+            source: { taskId: 't3', conversationId: 'c2' },
             description: '',
             assigneeId: 'maria',
             status: 'In progress',
@@ -195,6 +213,7 @@ export function build(now) {
             type: 'comment',
             code: 'LLA-FUI-005',
             title: 'Resolve LLA-1-T-1-C-7',
+            source: { taskId: 't1', conversationId: 'c7' },
             description: '',
             assigneeId: 'keiko',
             status: 'Not started',
@@ -217,12 +236,7 @@ export function build(now) {
         type: 'Static Review',
         status: 'draft',
         name: 'Thermal Control System CDR',
-        leadIds: ['maria'],
-        lockingDate: '',
-        closingDate: '',
-        purpose: '',
-        description: '',
-        guidance: '',
+        ...draftExample({ at, on }),
         createdBy: 'maria',
         createdAt: at(-1),
         modifiedBy: 'maria',
@@ -231,4 +245,5 @@ export function build(now) {
       },
     ],
   };
+  return { ...state, reviews: state.reviews.map(withConversations) };
 }

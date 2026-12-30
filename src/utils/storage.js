@@ -4,7 +4,7 @@ import { buildSeed, SEED_STATES } from '../seed/index.js';
 import { entityById } from '../seed/repository.js';
 
 const PREFIX = 'sidekick:';
-const DATA_VERSION = 4; // 2: leadIds; 3: work-item fields on tasks (Home); 4: more people // bump when the data shape changes; old data is re-seeded
+const DATA_VERSION = 6; // 2: leadIds; 3: work-item fields on tasks (Home); 4: more people; 5: example draft content; 6: conversations // bump when the data shape changes; old data is re-seeded
 
 export const KEYS = {
   data: 'data',
@@ -166,6 +166,8 @@ export const reviews = {
               createdAt: now,
               dueDate: l.dueDate || r.closingDate,
               comments: { resolved: 0, total: 0 },
+              conversations: [],
+              commentSeq: 0,
               notifications: 0,
             }),
           ),
@@ -175,6 +177,18 @@ export const reviews = {
       status: 'published',
       reviewState: 'Accepting Comments',
       ...(built.length ? { tasks: built } : {}),
+    });
+  },
+};
+
+// ---------- tasks ----------
+export const tasks = {
+  /** Change a review's task list with fn(tasks) → tasks. Doesn't count as editing the review. */
+  update(reviewId, fn) {
+    const d = data();
+    saveData({
+      ...d,
+      reviews: d.reviews.map((r) => (r.id === reviewId ? { ...r, tasks: fn(r.tasks) } : r)),
     });
   },
 };

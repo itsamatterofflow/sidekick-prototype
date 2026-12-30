@@ -4,7 +4,7 @@
 // Props: variant 'builder' | 'app', title, user (person), notifications (number),
 // onMenu(), onNotifications(), logo (node), children (toolbar shown instead of the title,
 // e.g. Home's facet / filter / sort controls in 244424:21604). The avatar opens an account
-// menu with Sign out (not in Figma).
+// menu with Sign out (not in Figma). end (node): replaces the notifications pill (task page).
 import { Link, useNavigate } from 'react-router';
 import Menu from '../Menu/Menu.jsx';
 import { session } from '../../utils/storage.js';
@@ -21,6 +21,7 @@ export default function AppHeader({
   onMenu,
   onNotifications,
   logo,
+  end,
   children,
 }) {
   const navigate = useNavigate();
@@ -57,7 +58,8 @@ export default function AppHeader({
         )}
       </div>
       <div className="app-header__end">
-        {variant === 'app' && (
+        {end}
+        {variant === 'app' && !end && (
           <button
             type="button"
             className="app-header__alerts"

@@ -102,11 +102,11 @@ await page.getByRole('button', { name: 'Reset' }).click();
 await expectCount(9);
 
 // Card actions.
-await page.getByRole('link', { name: 'Go to Conversation: Resolve LLA-1-T-4-C-2' }).click();
-await page.getByRole('heading', { name: 'Conversation' }).waitFor();
-await page.getByRole('link', { name: 'Back to Home' }).click();
+await page.getByRole('link', { name: 'Go to Conversation: Resolve LLA-1-T-3-C-2' }).click();
+await page.getByRole('heading', { name: 'Conversation', exact: true }).waitFor();
+await page.goto(base + '/');
 await page.getByRole('link', { name: 'Open Task: Review flight computer redundancy' }).click();
-await page.getByRole('heading', { name: 'Task Execution' }).waitFor();
+await page.getByRole('heading', { level: 1, name: 'Review flight computer redundancy' }).waitFor();
 await page.goto(base + '/');
 await page
   .locator('.work-item', { hasText: 'Review regulator sizing' })
