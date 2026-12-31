@@ -54,6 +54,18 @@ export function reset() {
   seed('default');
 }
 
+/**
+ * Demo links: `?demo=default` (or any seed state) on any page opens it already signed in. The
+ * portfolio site uses it. Keeps what's there if that state is already loaded, so two demos on one
+ * page don't reset each other. Returns whether a demo was started.
+ */
+export function startDemo(state) {
+  if (!SEED_STATES.includes(state)) return false;
+  if (data().state !== state) seed(state);
+  if (!session.get()) session.start();
+  return true;
+}
+
 export const currentState = () => data().state;
 export const people = () => data().people;
 export const personById = (id) => data().people.find((p) => p.id === id) || null;

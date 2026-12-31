@@ -20,6 +20,11 @@ if (import.meta.env.DEV) {
   };
 }
 
+// `?demo=default` opens any page already signed in. The portfolio site uses it.
+if (storage.startDemo(new URLSearchParams(window.location.search).get('demo'))) {
+  window.history.replaceState(null, '', window.location.pathname);
+}
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
